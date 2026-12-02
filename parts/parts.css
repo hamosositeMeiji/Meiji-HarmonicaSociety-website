@@ -245,4 +245,25 @@ footer {
   .back-link { flex-shrink: 0; font-size: 12px; }
 }
 
+/* Editorial rhythm: list entries, explanatory text and managed photos have distinct roles. */
+body { font-family: "Noto Sans JP", sans-serif; color: #26382d; }
+body:not(.hamoso-high-contrast) { background: #f5f6ef !important; animation: none; }
+body:not(.hamoso-high-contrast)::before, body:not(.hamoso-high-contrast)::after { opacity: .12 !important; }
+.hero h1 { font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 600; letter-spacing: .02em; line-height: 1.35; }
+.lead { max-width: 42em; color: #405149; font-size: 1rem; line-height: 2; }
+.grid { gap: 0 40px; border-top: 1px solid #aab9aa; }
+.card { min-height: 0; padding: 24px 0; background: transparent; border: 0; border-bottom: 1px solid #c1ccbe; border-radius: 0; }
+.card h2, .detail h1, .detail h2 { font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif; font-weight: 600; letter-spacing: .02em; }
+.card h2 { font-size: clamp(1.3rem, 2.3vw, 1.65rem); line-height: 1.45; }
+.card small, .card-number { font-size: .75rem; }
+.card-cta { font-weight: 600; }
+.detail h1 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.3; }
+.detail-intro { font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(1.1rem, 2.1vw, 1.4rem); line-height: 1.8; }
+.detail p { max-width: 42em; font-size: 1rem; line-height: 1.95; color: #405149; }
+.detail-aside { background: transparent; border-top: 1px solid #718b51; padding: 22px 0; }
+.detail-aside p { font-size: .9rem; }
+.card:hover { box-shadow: none; }
+body.hamoso-high-contrast .button { background: #fff; border: 1px solid #333; }
+@media (max-width: 680px) { .card { min-height: 0; padding: 22px 0; } }
+
 

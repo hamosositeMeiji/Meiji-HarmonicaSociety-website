@@ -96,3 +96,18 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .form-fallback { padding: 0 16px 20px; }
 }
 
+/* Give the form and its supporting information different visual weight. */
+body { font-family: "Noto Sans JP", sans-serif; color: #26382d; }
+body:not(.hamoso-high-contrast) { background: #f5f6ef !important; animation: none; }
+body:not(.hamoso-high-contrast)::before, body:not(.hamoso-high-contrast)::after { opacity: .12 !important; }
+h1, .info-card h2 { font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif; font-weight: 600; letter-spacing: .02em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.3; }
+.lead { max-width: 42em; font-size: 1rem; line-height: 2; color: #405149; }
+.info-panel { gap: 0; }
+.info-card { padding: 22px 0; background: transparent; border: 0; border-top: 1px solid #aab9aa; }
+.info-card h2 { font-size: 1.15rem; line-height: 1.5; }
+.info-card p, .info-card li { font-size: .95rem; line-height: 1.9; color: #405149; }
+.notice { background: transparent; border-left: 2px solid #718b51; }
+.form-fallback { font-size: .95rem; }
+body.hamoso-high-contrast .notice { background: #fff; color: #111; }
+
