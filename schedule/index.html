@@ -28,6 +28,13 @@
     h2{font-size:24px;letter-spacing:-.04em;margin:0 0 18px}.days{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.day{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:white}.weekday{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted)}.time{font-size:20px;font-weight:800;line-height:1.4}.desc{font-size:13px;color:var(--muted)}
     .annual{margin-top:56px}.annual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.season{display:block;padding:24px;border-radius:16px;background:#eeefe7;transition:transform .2s,background .2s}.season:hover{transform:translateY(-3px);background:#e7eadb}.season:focus-visible{outline:3px solid var(--green);outline-offset:4px}.season .label{font-size:11px;letter-spacing:.12em;font-weight:700;color:#65783d}.season h3{margin:8px 0;font-size:19px}.season p{margin:0;color:var(--muted);font-size:14px}.notice{margin-top:28px;padding:20px 24px;border-left:3px solid var(--green);background:#fff;font-size:13px;color:var(--muted)}.cta{display:inline-flex;margin-top:34px;padding:12px 20px;background:var(--ink);color:#fff;border-radius:999px;font-size:13px;font-weight:700}.cta:focus-visible,.back:focus-visible{outline:3px solid var(--green);outline-offset:4px}
     @media(max-width:700px){main{padding:52px 0 70px}.days,.annual-grid{grid-template-columns:1fr}.day{grid-template-columns:100px 1fr;padding:18px}.intro{font-size:14px}.time{font-size:18px}}
+    /* Distinguish weekly times from seasonal stories without changing data. */
+    :root{--ink:#24352c;--muted:#505d51;--green:#bdd17a;--line:#d5dccd}
+    .eyebrow,.weekday,.season .label{color:#405c35}.intro{line-height:1.9}
+    .day{border-radius:4px;border-left:4px solid #bdd17a;background:#f8f7ef}.desc,.season p,.notice{font-size:14px;line-height:1.8}
+    .season{border-radius:4px;background:#edf1df}.notice{color:#465448}
+    .back,.cta{min-height:44px;align-items:center}.back{display:inline-flex;color:#405c35}
+    @media(max-width:700px){.intro{font-size:15px}.day{grid-template-columns:minmax(86px,100px) minmax(0,1fr)}}
   </style>
 
   <style id="hamoso-social-float-style">

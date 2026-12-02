@@ -226,3 +226,34 @@ footer {
   .part-photo-grid { margin: 24px 0 28px; }
 }
 
+/* A shared visual rhythm for the instrument list and detail pages. */
+:root { --ink: #24352c; --muted: #505d51; --green: #bdd17a; --green-dark: #405c35; --line: #d5dccd; }
+.hero { padding-bottom: 30px; }
+.eyebrow, .detail-role, .card-number { color: #405c35; }
+.lead { line-height: 1.9; }
+.grid { gap: 20px; }
+.card { overflow: hidden; padding: 0 0 24px; border-radius: 4px; background: #f8f7ef; }
+.card::before { content: ""; display: block; width: 100%; aspect-ratio: 16 / 9; background: #e5ead8 center / cover no-repeat; }
+.card:nth-child(1)::before { background-image: url("images/harmonica.avif"); }
+.card:nth-child(2)::before { background-image: url("images/flute.avif"); }
+.card:nth-child(3)::before { background-image: url("images/cla.avif"); }
+.card:nth-child(4)::before { background-image: url("images/keyboard.avif"); }
+.card:nth-child(5)::before { background-image: url("images/guitar.avif"); }
+.card:nth-child(6)::before { background-image: url("images/bass.avif"); }
+.card:nth-child(7)::before { background-image: url("images/par.avif"); }
+.card:nth-child(8)::before { background-image: url("images/sonota.jpg"); }
+.card > * { margin-left: 24px; margin-right: 24px; }
+.card-number { margin-top: 20px; }
+.card h2 { margin-top: 12px; }
+.card-cta { margin-top: 18px; }
+.card:focus-visible, .button:focus-visible, .back-link:focus-visible, .text-link:focus-visible { outline: 3px solid #405c35; outline-offset: 4px; }
+.detail-aside { background: #edf1df; border-color: #bdd17a; }
+.part-photo img { border-radius: 4px; }
+.back-link, .text-link { min-height: 44px; }
+@media (max-width: 680px) {
+  .header-inner { gap: 10px; }
+  .brand { font-size: 12px; }
+  .back-link { flex-shrink: 0; font-size: 12px; }
+  .card::before { aspect-ratio: 2 / 1; }
+}
+

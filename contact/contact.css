@@ -75,3 +75,24 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
   .form-panel iframe { min-height: 1120px; }
 }
 
+/* Clearer reading and contact paths, with the existing form left intact. */
+:root { --ink: #24352c; --muted: #505d51; --green: #bdd17a; --green-dark: #405c35; --line: #d5dccd; }
+.hero { padding-bottom: 34px; }
+.lead { line-height: 1.9; }
+.form-panel { border-radius: 4px; background: #fff; }
+.form-fallback { padding: 0 24px 24px; line-height: 1.8; }
+.form-fallback a { color: #405c35; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.info-card { background: #f8f7ef; border: 1px solid var(--line); border-top: 4px solid var(--green); }
+.info-card p, .info-card li { font-size: 14px; line-height: 1.9; }
+.info-card li + li { margin-top: 8px; }
+.notice { font-size: 13px; color: #465448; }
+.social-links a { display: flex; align-items: center; min-height: 44px; }
+.back-link { display: inline-flex; align-items: center; min-height: 44px; }
+.back-link:focus-visible, .social-links a:focus-visible, .contact-persons a:focus-visible, .form-fallback a:focus-visible { outline: 3px solid #405c35; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .header-inner { gap: 10px; }
+  .brand { font-size: 12px; }
+  .back-link { flex-shrink: 0; font-size: 12px; }
+  .form-fallback { padding: 0 16px 20px; }
+}
+
