@@ -1432,6 +1432,71 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
 .skip-link:focus{transform:translateY(0);outline:3px solid #8b9f40;outline-offset:2px}
 </style>
   <link rel="stylesheet" href="shared/visually-hidden.css">
+  <style id="hamoso-home-refresh">
+    :root { --paper: #f8f7ef; --ink: #24352c; --muted: #505d52; --green: #bdd17a; --green-dark: #405e3e; --line: #d6ddc9; }
+    html { background: #f8f7ef !important; }
+    #hm-fluid-canvas { opacity: .18 !important; }
+    .header { background: rgba(248,247,239,.97); }
+    .nav-links > a:not(.nav-cta) { font-size: 13px; }
+    .nav-links a:focus-visible, .button:focus-visible, .pill:focus-visible, .music-item:focus-visible { outline: 3px solid #405e3e; outline-offset: 4px; }
+    .latest-news-strip { background: #e7ecd9; }
+    .hero { padding-top: 30px; }
+    .hero-top .pill { background: #24352c; border-color: #24352c; color: #fff; }
+    body.hamoso-high-contrast .hero-top .pill { background: #fff; border-color: #333; }
+    body.hamoso-high-contrast .hero-image-note { background: #fff; padding: 12px 16px; }
+    body.hamoso-high-contrast .hero-image-note h2 { text-shadow: none; }
+    body.hamoso-high-contrast .hero-image-note h2 span { background: transparent; }
+    body.hamoso-high-contrast .hero-title { margin-bottom: 0; }
+    body.hamoso-high-contrast .nav-cta, body.hamoso-high-contrast .button { background: #fff; border: 1px solid #333; }
+    .hero-title { font-size: clamp(58px, 8.5vw, 112px); line-height: .9; letter-spacing: -.075em; }
+    .hero-title .accent { color: #617d3f; }
+    .hero-image { border-radius: 3px 64px 3px 3px; }
+    .hero-image::after { background: linear-gradient(90deg,rgba(16,32,22,.72),transparent 80%),linear-gradient(0deg,rgba(16,32,22,.45),transparent 65%); }
+    .hero-image-note h2 { text-shadow: 0 2px 14px rgba(0,0,0,.3); }
+    .hero-image-note h2 span { text-shadow: none; }
+    .hero-bottom { padding-top: 28px; }
+    .hero-bottom p, .about-copy > p, .section-head p, .music-intro, .activity-card p, .schedule-lead { color: #505d52; font-size: 15px; }
+    .button, .pill { min-height: 44px; }
+    .ticker { background: #24352c; color: #fff; border: 0; }
+    .ticker-group b { color: #bdd17a; }
+    .section { padding-block: clamp(76px, 9vw, 112px); }
+    .eyebrow { color: #405e3e; }
+    .about-visual img { border-radius: 3px 56px 3px 3px; }
+    .activities { background: #e7ecd9; }
+    .activity-card { border: 0; border-top: 2px solid #718b51; border-radius: 0; background: rgba(255,255,255,.55); box-shadow: none; }
+    .activity-card:hover { box-shadow: 0 12px 24px rgba(36,53,44,.1); }
+    .activity-icon { border-radius: 50%; }
+    .music-item { border-radius: 0; border-width: 0 0 1px; border-color: #aebca6; }
+    .music-item span, .music-item small, .stat span, .news-date { color: #505d52; }
+    .concert-panel { background: #24352c; border-radius: 3px 56px 3px 3px; }
+    .concert-copy .eyebrow { color: #bdd17a; }
+    .concert-copy > p, .concert-date span { color: #ecf1e4; }
+    .faq { background: #e7ecd9; }
+    .join { background: #bdd17a; }
+    .join .eyebrow { color: #24352c; }
+    .footer { background: #24352c; }
+    .hm-reveal-enabled .reveal { opacity: 1; transform: none; }
+    @media (min-width: 651px) and (max-width: 1000px) {
+      .header { z-index: 110; }
+      .nav { position: relative; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 76px; right: 0; width: min(360px, 100%); padding: 18px 24px 24px; background: var(--paper); border: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; z-index: 111; }
+      .nav-links.open { display: flex; }
+      .nav-links > a:not(.nav-cta) { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .nav-cta { margin-top: 16px; text-align: center; }
+    }
+    @media (max-width: 650px) {
+      .hero-top { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .hero-top .pill { min-height: 0; white-space: nowrap; }
+      .hero-top p { font-size: 11px; }
+      .hero-title { font-size: clamp(54px, 13vw, 84px); }
+      .hero-image { border-radius: 3px 36px 3px 3px; }
+      .hero-bottom p, .about-copy > p, .section-head p, .music-intro, .activity-card p { font-size: 15px; }
+      .hero-links .button { flex: 1 1 auto; }
+      .activity-card { min-height: 0; }
+      .concert-panel { border-radius: 3px 36px 3px 3px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -1453,12 +1518,12 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
         aria-controls="navLinks">☰</button>
 
      <nav class="nav-links" id="navLinks" aria-label="メインメニュー">
-  <a href="#about">ABOUT</a>
-  <a href="#activities">ACTIVITIES</a>
-  <a href="parts/index.html">INSTRUMENTS</a>
-  <a href="#concert">CONCERT</a>
-  <a href="news/index.html">NEWS</a>
-  <a href="#schedule">SCHEDULE</a>
+  <a href="#about">ハモソについて</a>
+  <a href="#activities">活動紹介</a>
+  <a href="parts/index.html">パート紹介</a>
+  <a href="#concert">演奏会</a>
+  <a href="news/index.html">お知らせ</a>
+  <a href="#schedule">活動日</a>
   <a class="nav-cta" href="contact/index.html">見学・体験はこちら ↗</a>
 </nav>
     </div>
@@ -1477,7 +1542,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
     <section class="hero wrap">
       <div class="hero-top">
         <span class="pill">MEIJI UNIVERSITY · EST. 1918</span>
-        <p>MUSIC / FRIENDS / EXPERIENCE</p>
+        <p>明治大学ハーモニカソサエティー</p>
       </div>
 
       <h1 class="hero-title"><span class="visually-hidden">明治大学ハーモニカソサエティー </span>MAKE SOME<br><span class="accent">NOISE.</span></h1>
@@ -1497,7 +1562,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
         </p>
         <div class="hero-links">
           <a class="button" href="#about">ハモソについて <span>↘</span></a>
-          <a class="button light" href="contact/index.html">JOIN US <span>↗</span></a>
+          <a class="button light" href="contact/index.html">見学・体験はこちら <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -2459,3 +2524,4 @@ const dateSortValue = value => {
 </script>
 </body>
 </html>
+

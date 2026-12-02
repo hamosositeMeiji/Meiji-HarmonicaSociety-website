@@ -226,3 +226,23 @@ footer {
   .part-photo-grid { margin: 24px 0 28px; }
 }
 
+/* A shared visual rhythm for the instrument list and detail pages. */
+:root { --ink: #24352c; --muted: #505d51; --green: #bdd17a; --green-dark: #405c35; --line: #d5dccd; }
+.hero { padding-bottom: 30px; }
+.eyebrow, .detail-role, .card-number { color: #405c35; }
+.lead { line-height: 1.9; }
+.grid { gap: 20px; }
+.card { overflow: hidden; border-radius: 4px; border-top: 4px solid #bdd17a; background: #f8f7ef; }
+.card h2 { margin-top: 12px; }
+.card-cta { margin-top: 18px; }
+.card:focus-visible, .button:focus-visible, .back-link:focus-visible, .text-link:focus-visible { outline: 3px solid #405c35; outline-offset: 4px; }
+.detail-aside { background: #edf1df; border-color: #bdd17a; }
+.part-photo img { border-radius: 4px; }
+.back-link, .text-link { min-height: 44px; }
+@media (max-width: 680px) {
+  .header-inner { gap: 10px; }
+  .brand { font-size: 12px; }
+  .back-link { flex-shrink: 0; font-size: 12px; }
+}
+
+

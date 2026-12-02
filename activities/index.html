@@ -29,6 +29,12 @@
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:28px;border:1px solid var(--line);border-radius:18px;background:#fff}.num{font-size:11px;color:var(--muted);letter-spacing:.1em}.symbol{display:grid;place-items:center;width:54px;height:54px;margin:24px 0 16px;border-radius:16px;background:#e5ebd5;font-size:26px}h2{font-size:22px;margin:0 0 12px;letter-spacing:-.03em}.card p{font-size:14px;color:var(--muted);margin:0}.note{margin-top:36px;padding:24px 28px;background:#eeefe7;border-radius:16px}.note p{margin:0;font-size:14px}.cta{display:inline-flex;margin-top:34px;padding:12px 20px;background:var(--ink);color:#fff;border-radius:999px;font-size:13px;font-weight:700}.cta:focus-visible,.back:focus-visible{outline:3px solid var(--green);outline-offset:4px}
     @media(max-width:720px){main{padding:52px 0 70px}.cards{grid-template-columns:1fr}.card{padding:24px}.intro{font-size:14px}}
 
+    /* Keep content visible while giving the activity stories room to breathe. */
+    :root{--ink:#24352c;--muted:#505d51;--green:#bdd17a;--line:#d5dccd}
+    .eyebrow,.num{color:#405c35}.intro{line-height:1.9}
+    .cards{gap:20px}.card{border-radius:4px;background:#f8f7ef;border-top:4px solid #bdd17a}.card p{font-size:15px;line-height:1.9}.symbol{background:#e4ebce;color:#24352c}
+    .note{border-radius:4px;background:#edf1df}.back,.cta{min-height:44px;align-items:center}.back{display:inline-flex;color:#405c35}
+    @media(max-width:720px){.intro{font-size:15px}.card{padding:24px}}
   </style>
 
   <style id="hamoso-social-float-style">
@@ -262,3 +268,4 @@ body:after{inset:-24% -45%;opacity:.58;background:linear-gradient(112deg,transpa
 <script src="../shared/motion-preferences.js"></script>
 </body>
 </html>
+

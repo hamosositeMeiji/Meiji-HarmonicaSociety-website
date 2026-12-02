@@ -1,0 +1,59 @@
+/* Shared editorial styling for news, archives and event pages. */
+:root {
+  --paper: #f8f7ef;
+  --ink: #24352c;
+  --muted: #526158;
+  --accent: #516b34;
+  --green: #bdd17a;
+  --line: #d4dac9;
+  --white: #fffef9;
+}
+
+body {
+  background: #f8f7ef !important;
+  background-image: none !important;
+  color: #24352c;
+  animation: none !important;
+}
+body::before, body::after { content: none !important; }
+
+header, .header { background: #f8f7ef; border-color: #d4dac9; }
+.brand { color: #24352c; }
+.back, .back-link { color: #405748; }
+.hero { background: #eef1df; border-color: #d4dac9; }
+.eyebrow { color: #516b34; }
+h1, h2, h3 { color: #24352c; text-wrap: balance; }
+h1 { letter-spacing: -.035em; }
+.hero p, .intro, .lead, .news-card p, .meta, .date, .notice, .event-label, .details dt {
+  color: #526158;
+}
+.lead { line-height: 1.9; }
+.article-body p, main > p { line-height: 2; }
+figure { margin-block: 2rem; }
+figure img { max-width: 100%; height: auto; border-radius: 4px; }
+figcaption { margin-top: .65rem; color: #526158; font-size: .875rem; }
+
+.news-card {
+  background: #fffef9;
+  border: 1px solid #d4dac9;
+  border-radius: 4px;
+  box-shadow: 0 5px 18px rgba(36, 53, 44, .045);
+}
+.news-card img { object-fit: cover; border-radius: 2px; }
+a.news-card:hover { border-color: #516b34; }
+.category, .tag { color: #405b2e; background: #e5edcd; }
+.read-more, .archive a, .year-archive a { color: #405b2e; }
+.archive, .year-archive, .event-box, .event { background: #fffef9; border-color: #d4dac9; border-radius: 4px; }
+.archive-links a, .year-archive-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.event { border-top: 5px solid #bdd17a; }
+.notice, .empty-note { color: #405748; background: #eef1df; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid #516b34; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .news-card { padding: 20px; }
+  .archive, .year-archive { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-card { transition: none; }
+  a.news-card:hover { transform: none; }
+}
