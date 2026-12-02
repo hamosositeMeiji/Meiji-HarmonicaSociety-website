@@ -190,8 +190,9 @@ body:after{inset:-24% -45%;opacity:.58;background:linear-gradient(112deg,transpa
     @media(max-width:640px){.card{grid-template-columns:1fr;gap:0;padding:25px 0}.card .num,.card .symbol,.card h2,.card p{grid-column:1;grid-row:auto}.card .symbol{display:none}.card h2{margin:10px 0}.intro{font-size:1rem}}
     body.hamoso-high-contrast .cta{background:#fff;border:1px solid #333}
   </style>
+  <link rel="stylesheet" href="../shared/subpage-refresh.css">
 </head>
-<body>
+<body class="sub-activity">
 <a class="skip-link" href="#main-content">本文へ移動</a>
   <header><div class="wrap nav"><a class="brand" href="../index.html">HAMOSO.</a><a class="back" href="../index.html#activities">← トップページへ戻る</a></div></header>
   <main class="wrap" id="main-content" tabindex="-1">
@@ -229,20 +230,18 @@ body:after{inset:-24% -45%;opacity:.58;background:linear-gradient(112deg,transpa
  try{size=localStorage.getItem('hm-text-size')||'normal';high=localStorage.getItem('hm-high-contrast')==='true'}catch(e){}
  const scales={small:0.85,normal:1,large:1.3};
  const textSelector='h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption,blockquote,summary,a,button,input,select,textarea,small,strong,em,b,i,span,div';
- const targets=Array.from(body.querySelectorAll(textSelector)).filter(el=>el!==bar&&!bar.contains(el)&&el.children.length===0||el.matches('h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption,blockquote,summary,a,button,input,select,textarea,small'));
- const baseSizes=new WeakMap();
- targets.forEach(el=>{const n=parseFloat(getComputedStyle(el).fontSize);if(Number.isFinite(n))baseSizes.set(el,n)});
+ const targets=Array.from(body.querySelectorAll(textSelector)).filter(el=>el!==bar&&!bar.contains(el)&&(el.children.length===0||el.matches('h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption,blockquote,summary,a,button,input,select,textarea,small')));
+ const authoredSizes=new WeakMap();targets.forEach(el=>authoredSizes.set(el,{value:el.style.getPropertyValue('font-size'),priority:el.style.getPropertyPriority('font-size'),applied:null}));function refreshSizes(factor){root.style.setProperty('--hm-font-scale','100%');targets.forEach(el=>{const record=authoredSizes.get(el),value=el.style.getPropertyValue('font-size'),priority=el.style.getPropertyPriority('font-size');if(record.applied===null||value!==record.applied||priority!=='important'){record.value=value;record.priority=priority}if(record.value)el.style.setProperty('font-size',record.value,record.priority);else el.style.removeProperty('font-size');record.applied=null});const measured=targets.map(el=>parseFloat(getComputedStyle(el).fontSize));root.style.setProperty('--hm-font-scale',factor===1?'100%':(factor*100)+'%');root.style.setProperty('--hm-font-scale-factor',String(factor));if(factor!==1)targets.forEach((el,i)=>{if(Number.isFinite(measured[i])){el.style.setProperty('font-size',(measured[i]*factor)+'px','important');authoredSizes.get(el).applied=el.style.getPropertyValue('font-size')}})}
  function apply(){
   const factor=scales[size]||1;
-  root.style.setProperty('--hm-font-scale',factor===1?'100%':(factor*100)+'%');
-  root.style.setProperty('--hm-font-scale-factor',String(factor));
-  targets.forEach(el=>{const n=baseSizes.get(el);if(n)el.style.setProperty('font-size',(n*factor)+'px','important')});
+  refreshSizes(factor);
   body.classList.toggle('hamoso-high-contrast',high);
   bar.querySelectorAll('[data-hm-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hmSize===size)));
   contrast.setAttribute('aria-pressed',String(high));
  }
  bar.querySelectorAll('[data-hm-size]').forEach(b=>b.addEventListener('click',()=>{size=b.dataset.hmSize;try{localStorage.setItem('hm-text-size',size)}catch(e){}apply()}));
  contrast.addEventListener('click',()=>{high=!high;try{localStorage.setItem('hm-high-contrast',String(high))}catch(e){}apply()});
+ let resizeFrame=0;window.addEventListener('resize',()=>{if(resizeFrame)window.cancelAnimationFrame(resizeFrame);resizeFrame=window.requestAnimationFrame(()=>{resizeFrame=0;refreshSizes(scales[size]||1)})});
  apply();
 })();
 </script>
