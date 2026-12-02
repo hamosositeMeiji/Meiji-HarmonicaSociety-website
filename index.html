@@ -1497,6 +1497,94 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       .concert-panel { border-radius: 3px 36px 3px 3px; }
     }
   </style>
+  <style id="hamoso-editorial-refresh">
+    /* A quiet, readable frame for the society's own words and photographs. */
+    html { background: #f8f7ef !important; }
+    body { background: #f8f7ef !important; color: #24352c; font-family: "Noto Sans JP", sans-serif; }
+    #hm-fluid-canvas { display: none !important; }
+    main, main section, main article, .hero-title, .hero-image, .hero-top, .hero-bottom { animation: none; opacity: 1; transform: none; }
+    .hero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto auto 1fr; grid-template-areas: "meta meta" "title photo" "intro photo"; column-gap: clamp(36px, 6vw, 90px); align-items: start; padding: 34px 0 72px; }
+    .hero-top { grid-area: meta; margin-bottom: 32px; }
+    .hero-top .pill { min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: #40533f; font-size: 11px; letter-spacing: .06em; }
+    .hero-top p { color: #40533f; font-size: 12px; letter-spacing: .02em; }
+    .hero-title { grid-area: title; margin: 10px 0 24px; font-family: "Noto Serif JP", "Yu Mincho", serif; font-size: clamp(32px, 3.2vw, 48px); line-height: 1.55; letter-spacing: .025em; font-weight: 600; }
+    .hero-image { grid-area: photo; min-height: 400px; height: min(48vw, 590px); max-height: none; border-radius: 2px; background-position: center 45%; }
+    .hero-image::after { background: linear-gradient(0deg,rgba(16,32,22,.6),transparent 30%); }
+    .hero-image-note { left: 24px; bottom: 20px; }
+    .hero-image-note p { margin: 0; font-size: 11px; letter-spacing: .08em; }
+    .hero-image-note .hero-photo-caption { margin-top: 5px; font-family: Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: .04em; }
+    .hero-bottom { grid-area: intro; display: block; padding: 0; }
+    .hero-bottom p { max-width: 35em; font-size: 16px; line-height: 2; color: #35473c; }
+    .hero-links { margin-top: 25px; gap: 12px; }
+    .hero-links .button { border-radius: 3px; }
+    .hero-links .button.light { background: transparent; border-color: #aab7a7; }
+    .ticker { padding: 10px 0; background: #e7ebdf; color: #40533f; }
+    .ticker-track { animation: none; transform: none; }
+    .ticker-group span { font-size: 10px; letter-spacing: .08em; }
+    .ticker-group b { color: #718458; }
+    .section-head h2, .section-heading h2, .about-copy h3, .schedule-grid h2, .faq h2, .join h2, .concert-copy h2 { font-family: "Noto Serif JP", "Yu Mincho", serif; font-weight: 600; letter-spacing: .02em; line-height: 1.5; }
+    .section-head h2, .section-heading h2, .schedule-grid h2, .faq h2, .join h2 { font-size: clamp(28px, 3.4vw, 43px); }
+    .about-copy h3 { font-size: clamp(26px, 3vw, 40px); line-height: 1.65; }
+    .about-copy h3 em { background: none; }
+    .eyebrow { letter-spacing: .08em; }
+    .eyebrow::before { width: 14px; }
+    .hero-bottom p, .about-copy > p, .section-head p, .music-intro, .activity-card p, .schedule-lead, .schedule-note, .faq-answer p { font-size: 16px; line-height: 2; }
+    .about-visual { padding-left: 0; }
+    .about-visual img { border-radius: 2px; }
+    .about-stamp { display: none; }
+    .activities { background: #f0f1e7; }
+    .activity-grid { display: block; border-top: 1px solid #9cae99; }
+    .activity-card, .activity-card:last-child { min-height: 0; display: grid; grid-template-columns: minmax(130px, .65fr) minmax(0, 1.35fr); gap: 8px 28px; padding: 25px 0; border: 0; border-bottom: 1px solid #b5c1b0; background: transparent; border-radius: 0; }
+    .activity-card:hover { background: transparent; transform: none; box-shadow: none; }
+    .activity-card h3 { grid-column: 1; margin: 0; font-size: 19px; letter-spacing: .02em; }
+    .activity-card p { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    .activity-number { font-size: 10px; letter-spacing: .05em; color: #52634f; }
+    .activity-icon { display: none; }
+    .activity-more { justify-content: flex-start; }
+    .music-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; border-top: 1px solid #aebca6; }
+    .music-item { min-height: 0; display: grid; grid-template-columns: 1fr auto; gap: 5px 16px; padding: 18px 2px; }
+    .music-item strong { grid-column: 1; font-size: 18px; letter-spacing: .02em; }
+    .music-item span { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 10px; }
+    .music-item small { grid-column: 1; }
+    .concert-panel { border-radius: 2px; }
+    .concert-copy h2 { font-size: clamp(28px, 3.3vw, 44px); }
+    .concert-copy > p { font-size: 15px; line-height: 1.9; }
+    .news .section-heading h2 { margin-block: 10px 0; }
+    .schedule-grid h2 { margin: 16px 0 22px; }
+    .faq { background: #f0f1e7; }
+    .join h2 { margin: 20px 0; }
+    body.hamoso-high-contrast .hero-top .pill { background: transparent; }
+    body.hamoso-high-contrast .hero-image-note { color: #111; }
+    body.hamoso-high-contrast .concert-panel, body.hamoso-high-contrast .concert-copy, body.hamoso-high-contrast .join { background: #fff !important; color: #111 !important; }
+    body.hm-text-large .nav { position: relative; }
+    body.hm-text-large .menu-toggle { display: block; }
+    body.hm-text-large .nav-links { display: none; position: absolute; top: 100%; right: 0; width: min(360px, 100%); padding: 18px 24px 24px; background: var(--paper); border: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; z-index: 111; }
+    body.hm-text-large .nav-links.open { display: flex; }
+    body.hm-text-large .nav-links > a:not(.nav-cta) { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    body.hm-text-large .nav-cta { margin-top: 16px; text-align: center; }
+    body.hm-text-large .hero { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "meta" "title" "intro" "photo"; gap: 0; }
+    body.hm-text-large .hero-bottom { margin-bottom: 30px; }
+    body.hm-text-large .hero-image { width: 100%; height: 58vw; min-height: 280px; max-height: 520px; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "meta" "title" "intro" "photo"; gap: 0; }
+      .hero-top { flex-direction: row; align-items: center; gap: 12px; }
+      .hero-title { margin: 0 0 20px; font-size: clamp(34px, 6vw, 50px); }
+      .hero-bottom { margin-bottom: 30px; }
+      .hero-image { width: 100%; height: 58vw; min-height: 280px; max-height: 520px; }
+    }
+    @media (max-width: 650px) {
+      .hero { padding: 26px 0 54px; }
+      .hero-top { flex-direction: column; align-items: flex-start; margin-bottom: 22px; }
+      .hero-title { font-size: clamp(32px, 8vw, 42px); }
+      .hero-links .button { flex: 0 1 auto; }
+      .hero-image { height: 64vw; min-height: 250px; }
+      .activity-card, .activity-card:last-child { grid-template-columns: 1fr; gap: 8px; }
+      .activity-card h3, .activity-card p { grid-column: 1; grid-row: auto; }
+      .music-grid { gap: 0 18px; }
+      .music-item { grid-template-columns: 1fr; }
+      .music-item span { grid-column: 1; grid-row: auto; }
+    }
+  </style>
 </head>
 
 <body>
@@ -1545,14 +1633,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
         <p>明治大学ハーモニカソサエティー</p>
       </div>
 
-      <h1 class="hero-title"><span class="visually-hidden">明治大学ハーモニカソサエティー </span>MAKE SOME<br><span class="accent">NOISE.</span></h1>
-
-      <div class="hero-image">
-        <div class="hero-image-note">
-          <p>WELCOME TO HAMO-SO</p>
-          <h2>音楽を、もっと。<br><span>自由に。</span></h2>
-        </div>
-      </div>
+      <h1 class="hero-title"><span class="visually-hidden">明治大学ハーモニカソサエティー </span>音楽を、もっと。<br>自由に。</h1>
 
       <div class="hero-bottom">
         <p>
@@ -1563,6 +1644,13 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
         <div class="hero-links">
           <a class="button" href="#about">ハモソについて <span>↘</span></a>
           <a class="button light" href="contact/index.html">見学・体験はこちら <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-image-note">
+          <p>WELCOME TO HAMO-SO</p>
+          <p class="hero-photo-caption">MAKE SOME NOISE.</p>
         </div>
       </div>
     </section>
@@ -1635,7 +1723,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
         <div class="section-head reveal">
           <div>
             <div class="eyebrow">02 / ACTIVITIES</div>
-            <h2><a class="activities-title-link" href="activities/index.html">More than<br>just music.</a></h2>
+            <h2><a class="activities-title-link" href="activities/index.html">練習も、ステージも。</a></h2>
           </div>
           <p>
             いつもの練習から大きなステージまで。
@@ -1684,7 +1772,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       <div class="section-head reveal">
         <div>
           <div class="eyebrow">03 / INSTRUMENTS</div>
-          <h2>Find your<br>own sound.</h2>
+          <h2>いろんな音が、<br>ひとつになる。</h2>
         </div>
         <p>
           主役のメロディーも、曲を支える低音も、リズムも。
@@ -1748,7 +1836,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       <div class="concert-panel reveal">
         <div class="concert-copy">
           <div class="eyebrow">04 / PAST CONCERT</div>
-          <h2>Thank you<br>for coming.</h2>
+          <h2>ご来場、<br>ありがとうございました。</h2>
           <p>
             2026年11月21日の演奏会は終了しました。
             ご来場いただいた皆さま、ありがとうございました。
@@ -1781,7 +1869,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       <div class="section-heading reveal">
         <div>
           <div class="eyebrow">05 / LATEST NEWS</div>
-          <h2>News &amp;<br>Stories.</h2>
+          <h2>お知らせ</h2>
         </div>
         <p>演奏会や日々の活動について、最新情報をお届けします。</p>
       </div>
@@ -1810,8 +1898,8 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       <div class="schedule-grid">
         <div class="reveal">
           <div class="eyebrow">06 / SCHEDULE</div>
-          <h2 style="font-size:clamp(38px,5vw,62px);line-height:1.12;letter-spacing:-.06em;margin:20px 0;">
-            Make time<br>for music.
+          <h2>
+            活動日と年間予定
           </h2>
           <p class="schedule-lead">
             授業やアルバイトと両立しながら、音楽を楽しもう。
@@ -1864,7 +1952,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
         <div class="section-head reveal">
           <div>
             <div class="eyebrow">07 / FAQ</div>
-            <h2>Good to know.</h2>
+            <h2>よくあるご質問</h2>
           </div>
           <p>
             初めてのサークル見学は、わからないことがあって当然。
@@ -1930,7 +2018,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       <div class="wrap join-inner">
         <div class="reveal">
           <div class="eyebrow">08 / JOIN THE COMMUNITY</div>
-          <h2>YOUR NEXT<br>CHAPTER.</h2>
+          <h2>まずは、見学から。</h2>
           <p>
             音楽が好き。その気持ちがあれば、きっかけは十分。
             まずは見学から、ハモソの雰囲気を感じてみませんか？
@@ -2153,6 +2241,7 @@ const dateSortValue = value => {
   root.style.setProperty('--hm-font-scale-factor',String(factor));
   targets.forEach(el=>{const n=baseSizes.get(el);if(n)el.style.setProperty('font-size',(n*factor)+'px','important')});
   body.classList.toggle('hamoso-high-contrast',high);
+  body.classList.toggle('hm-text-large',size==='large');
   bar.querySelectorAll('[data-hm-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hmSize===size)));
   contrast.setAttribute('aria-pressed',String(high));
   body.classList.toggle('hm-motion-standard',motion==='standard');
@@ -2407,6 +2496,7 @@ const dateSortValue = value => {
   const canvas=document.createElement('canvas');
   canvas.id='hm-fluid-canvas';canvas.setAttribute('aria-hidden','true');
   document.body.prepend(canvas);
+  if(getComputedStyle(canvas).display==='none'){canvas.remove();return;}
   const ctx=canvas.getContext('2d');if(!ctx)return;
   let w=0,h=0,dpr=1,raf=0,last=0,time=0;
   const reduced=()=>document.body.classList.contains('hm-motion-reduced')||document.body.classList.contains('hm-lightweight');

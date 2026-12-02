@@ -57,3 +57,60 @@ a:focus-visible, button:focus-visible { outline: 3px solid #516b34; outline-offs
   .news-card { transition: none; }
   a.news-card:hover { transform: none; }
 }
+
+/* News is an archive of real activity, so give the stories a reading rhythm. */
+body {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+h1, h2, h3 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.hero { background: transparent; }
+.hero h1 span { color: inherit !important; }
+.eyebrow, .event-label, .year-archive h2, .read-more {
+  letter-spacing: .035em;
+}
+.hero p, .intro, .lead, .news-card p { font-size: 1rem; line-height: 1.9; }
+.article-body p { line-height: 2.05; }
+.news-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.news-list .news-card, #news-list .news-card {
+  min-height: 0;
+  padding: 26px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+.news-list .news-card:last-child, #news-list .news-card:last-child { border-bottom: 1px solid var(--line); }
+.news-list .news-card:hover, #news-list .news-card:hover { transform: none; box-shadow: none; }
+.news-card h3 { margin: 10px 0; font-size: clamp(1.18rem, 2vw, 1.45rem); }
+.news-card h3 a, a.news-card h3 { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .2em; }
+.news-card:hover h3, .news-card:focus-visible h3, .news-card h3 a:hover { text-decoration-color: currentColor; }
+.news-card .category, .tag { padding: 0; background: transparent; color: #405b2e; }
+.news-card .read-more { padding-top: 12px; }
+.archive, .year-archive { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 24px 0; background: transparent; }
+.year-archive { animation: none; }
+.archive h2, .year-archive h2 { font-size: 1.25rem; letter-spacing: .02em; }
+.archive-links a, .year-archive-links a { text-decoration: underline; text-underline-offset: .2em; }
+.event, .event-box { border-radius: 0; border-top: 2px solid #758b55; box-shadow: none; }
+body.hamoso-high-contrast .cta { background: #fff; border: 1px solid #333; }
+@supports selector(.news-card:has(img)) {
+  .news-list .news-card:has(img) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 34%); column-gap: clamp(24px, 4vw, 48px); align-items: start; }
+  .news-list .news-card:has(img) > img { grid-column: 2; grid-row: 1 / span 4; margin: 0 !important; }
+  .news-list .news-card:has(img) > :not(img) { grid-column: 1; }
+}
+@media (max-width: 600px) {
+  .hero p, .intro, .lead, .news-card p { font-size: 1rem; }
+  .news-list .news-card, #news-list .news-card { padding: 22px 0; }
+  .archive, .year-archive { padding: 20px 0; }
+  .news-list .news-card:has(img) { grid-template-columns: minmax(0, 1fr); }
+  .news-list .news-card:has(img) > img { grid-column: 1; grid-row: auto; margin-bottom: 16px !important; }
+}
