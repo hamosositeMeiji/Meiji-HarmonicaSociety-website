@@ -998,7 +998,7 @@ a:hover .arrow {
     .footer-links a:hover { color: var(--green); }
 
     .footer-admin-trigger { cursor: pointer; }
-.footer-admin-trigger:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 4px; border-radius: 4px; }
+.footer-brand:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 4px; border-radius: 4px; }
 
 .footer-bottom {
       display: flex;
@@ -1585,6 +1585,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       .music-item span { grid-column: 1; grid-row: auto; }
     }
   </style>
+  <link rel="stylesheet" href="shared/home-stage.css">
 </head>
 
 <body>
@@ -1647,7 +1648,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
         </div>
       </div>
 
-      <div class="hero-image">
+      <div class="hero-image" role="img" aria-label="ステージに並ぶハモソの演奏者たち">
         <div class="hero-image-note">
           <p>WELCOME TO HAMO-SO</p>
           <p class="hero-photo-caption">MAKE SOME NOISE.</p>
@@ -1655,8 +1656,8 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       </div>
     </section>
 
-    <div class="ticker" aria-label="ハモソの活動">
-  <div class="ticker-track">
+    <div class="ticker" aria-label="装飾アニメーション">
+  <div class="ticker-window" aria-hidden="true"><div class="ticker-track">
     <div class="ticker-group">
       <span>MUSIC FOR EVERYONE <b>✳</b></span>
       <span>HARMONICA SOCIETY <b>✳</b></span>
@@ -1673,7 +1674,8 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       <span>MAKE SOME NOISE <b>✳</b></span>
       <span>FIND YOUR SOUND <b>✳</b></span>
     </div>
-  </div>
+  </div></div>
+  <button type="button" class="ticker-control" id="ticker-control" hidden>動きを止める</button>
     </div>
     <section class="section wrap" id="about">
       <div class="about-grid">
@@ -2041,7 +2043,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
   <footer class="footer">
     <div class="wrap">
       <div class="footer-top">
-        <div class="footer-brand" role="button" tabindex="0" aria-label="ハモソ公式サイト。管理者入口はロゴを7回タップ">
+        <div class="footer-brand" role="button" tabindex="0" aria-label="ハモソ公式サイト。管理者入口はロゴを7回タップ、またはEnterキーで開く">
           <img class="footer-admin-trigger" src="images/logo.jpg" alt="管理者入口" title="サイト管理者入口" loading="lazy" decoding="async">
           <span>
             <strong>明治大学ハーモニカソサエティー</strong>
@@ -2220,7 +2222,7 @@ const dateSortValue = value => {
     <a class="youtube" hidden href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="ハモソ公式YouTube（新しいタブで開く）" title="公式YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg></a>
   </nav>
 <button type="button" id="hm-settings-toggle" aria-label="表示設定を開く" aria-expanded="false" aria-controls="hamoso-accessibility" title="表示設定"><svg class="hm-eye-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-<nav id="hamoso-accessibility" aria-label="表示設定" hidden><span class="hm-a11y-label">表示設定</span><div class="hm-size-controls"><button type="button" data-hm-size="small" aria-label="文字を小さくする">A−</button><button type="button" data-hm-size="normal" aria-label="文字サイズを標準にする">A</button><button type="button" data-hm-size="large" aria-label="文字を大きくする">A＋</button></div><button type="button" id="hm-contrast" aria-pressed="false">高コントラスト</button><div class="hm-motion-controls" role="group" aria-label="アニメーションと動作負荷"><span class="hm-motion-title">動き・軽量表示</span><button type="button" data-hm-motion="standard" aria-pressed="false">標準</button><button type="button" data-hm-motion="reduced" aria-pressed="false">アニメーション軽減</button><button type="button" data-hm-motion="light" aria-pressed="false">軽量表示</button><span class="hm-motion-help">設定はこのブラウザに保存されます。</span></div></nav>
+<nav id="hamoso-accessibility" aria-label="表示設定" hidden><span class="hm-a11y-label">表示設定</span><div class="hm-size-controls"><button type="button" data-hm-size="small" aria-label="A− 文字を小さくする">A−</button><button type="button" data-hm-size="normal" aria-label="A 文字サイズを標準にする">A</button><button type="button" data-hm-size="large" aria-label="A＋ 文字を大きくする">A＋</button></div><button type="button" id="hm-contrast" aria-pressed="false">高コントラスト</button><div class="hm-motion-controls" role="group" aria-label="アニメーションと動作負荷"><span class="hm-motion-title">動き・軽量表示</span><button type="button" data-hm-motion="standard" aria-pressed="false">標準</button><button type="button" data-hm-motion="reduced" aria-pressed="false">アニメーション軽減</button><button type="button" data-hm-motion="light" aria-pressed="false">軽量表示</button><span class="hm-motion-help">設定はこのブラウザに保存されます。</span></div></nav>
 <script id="hamoso-accessibility-script">
 (function(){
  const root=document.documentElement,body=document.body,bar=document.getElementById('hamoso-accessibility'),contrast=document.getElementById('hm-contrast'),toggle=document.getElementById('hm-settings-toggle');
@@ -2232,16 +2234,34 @@ const dateSortValue = value => {
  if(!motion)motion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'standard';
  const scales={small:0.85,normal:1,large:1.3};
  const textSelector='h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption,blockquote,summary,a,button,input,select,textarea,small,strong,em,b,i,span,div';
- const targets=Array.from(body.querySelectorAll(textSelector)).filter(el=>el!==bar&&!bar.contains(el)&&el.children.length===0||el.matches('h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption,blockquote,summary,a,button,input,select,textarea,small'));
- const baseSizes=new WeakMap();
- targets.forEach(el=>{const n=parseFloat(getComputedStyle(el).fontSize);if(Number.isFinite(n))baseSizes.set(el,n)});
- function apply(){
-  const factor=scales[size]||1;
+ const targets=Array.from(body.querySelectorAll(textSelector)).filter(el=>el!==bar&&!bar.contains(el)&&(el.children.length===0||el.matches('h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption,blockquote,summary,a,button,input,select,textarea,small')));
+ const authoredSizes=new WeakMap();
+ targets.forEach(el=>authoredSizes.set(el,{value:el.style.getPropertyValue('font-size'),priority:el.style.getPropertyPriority('font-size'),applied:null}));
+ function refreshSizes(factor){
+  // Restore the author's inline declaration before measuring the current viewport.
+  root.style.setProperty('--hm-font-scale','100%');
+  targets.forEach(el=>{
+   const record=authoredSizes.get(el),value=el.style.getPropertyValue('font-size'),priority=el.style.getPropertyPriority('font-size');
+   if(record.applied===null||value!==record.applied||priority!=='important'){record.value=value;record.priority=priority;}
+   if(record.value)el.style.setProperty('font-size',record.value,record.priority);
+   else el.style.removeProperty('font-size');
+   record.applied=null;
+  });
+  const measured=targets.map(el=>parseFloat(getComputedStyle(el).fontSize));
   root.style.setProperty('--hm-font-scale',factor===1?'100%':(factor*100)+'%');
   root.style.setProperty('--hm-font-scale-factor',String(factor));
-  targets.forEach(el=>{const n=baseSizes.get(el);if(n)el.style.setProperty('font-size',(n*factor)+'px','important')});
+  if(factor!==1)targets.forEach((el,index)=>{
+   if(Number.isFinite(measured[index])){
+    el.style.setProperty('font-size',(measured[index]*factor)+'px','important');
+    authoredSizes.get(el).applied=el.style.getPropertyValue('font-size');
+   }
+  });
+ }
+ function apply(){
+  const factor=scales[size]||1;
   body.classList.toggle('hamoso-high-contrast',high);
   body.classList.toggle('hm-text-large',size==='large');
+  refreshSizes(factor);
   bar.querySelectorAll('[data-hm-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hmSize===size)));
   contrast.setAttribute('aria-pressed',String(high));
   body.classList.toggle('hm-motion-standard',motion==='standard');
@@ -2252,7 +2272,24 @@ const dateSortValue = value => {
  bar.querySelectorAll('[data-hm-size]').forEach(b=>b.addEventListener('click',()=>{size=b.dataset.hmSize;try{localStorage.setItem('hm-text-size',size)}catch(e){}apply()}));
  contrast.addEventListener('click',()=>{high=!high;try{localStorage.setItem('hm-high-contrast',String(high))}catch(e){}apply()});
  bar.querySelectorAll('[data-hm-motion]').forEach(b=>b.addEventListener('click',()=>{motion=b.dataset.hmMotion;try{localStorage.setItem('hm-motion-mode',motion)}catch(e){}apply()}));
+ let resizeFrame=0;
+ window.addEventListener('resize',()=>{
+  if(resizeFrame)window.cancelAnimationFrame(resizeFrame);
+  resizeFrame=window.requestAnimationFrame(()=>{resizeFrame=0;refreshSizes(scales[size]||1);});
+ });
  apply();
+})();
+</script>
+<script id="hamoso-ticker-control">
+(function(){
+  const ticker=document.querySelector('.ticker');
+  const button=document.getElementById('ticker-control');
+  if(!ticker||!button)return;
+  button.hidden=false;
+  button.addEventListener('click',function(){
+    const paused=ticker.classList.toggle('is-paused');
+    button.textContent=paused?'動きを再開':'動きを止める';
+  });
 })();
 </script>
 
@@ -2374,10 +2411,10 @@ const dateSortValue = value => {
             frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
             frame.allowFullscreen = true;
             frame.referrerPolicy = "strict-origin-when-cross-origin";
-            frame.style.cssText = "display:block;width:100%;height:100%;position:absolute;inset:0;border:0";
-            preview.replaceChildren(frame);
-            preview.style.cursor = "default";
-            preview.setAttribute("aria-label", "演奏動画 " + (index + 1) + " の再生中");
+            frame.style.cssText = "display:block;width:100%;aspect-ratio:16/9;border:0";
+            // Replace the button itself so player controls are not nested inside it.
+            preview.replaceWith(frame);
+            frame.focus();
           }, { once: true });
           card.append(preview);
         } else {
@@ -2575,7 +2612,6 @@ const dateSortValue = value => {
   const adminPath = new URL("admin/login.html", document.baseURI).href;
   let tapCount = 0;
   let resetTimer = 0;
-  let keyBuffer = "";
 
   function resetTapCount() {
     tapCount = 0;
@@ -2601,14 +2637,13 @@ const dateSortValue = value => {
     resetTimer = window.setTimeout(resetTapCount, 5000);
   }, true);
 
-  // Capture at window level so the sequence is not dependent on bubbling through page components.
+  // The logo still opens after seven taps; keyboard users can activate it directly.
   window.addEventListener("keydown", function (event) {
-    if (event.ctrlKey || event.altKey || event.metaKey || event.key.length !== 1) return;
-    keyBuffer = (keyBuffer + event.key.toUpperCase()).slice(-6);
-    if (keyBuffer === "HAMOSO") {
-      keyBuffer = "";
-      window.location.assign(adminPath);
-    }
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || !target.closest(".footer-brand") || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    window.location.assign(adminPath);
   }, true);
 })();
 </script>

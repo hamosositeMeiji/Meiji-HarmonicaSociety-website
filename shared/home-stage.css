@@ -1,0 +1,117 @@
+/* A music-society programme: bold type, clear links and a little stage energy. */
+:root {
+  --paper: #fffaf0;
+  --ink: #17263a;
+  --muted: #394a59;
+  --green: #f4c85a;
+  --green-dark: #8e2719;
+  --line: #c9c4b6;
+}
+html { background: #fffaf0 !important; }
+body { background: #fffaf0 !important; color: #17263a; font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+.header { background: #17263a; border-color: #17263a; }
+.brand-text strong, .nav-links > a:not(.nav-cta) { color: #fffaf0; }
+.brand-text small { color: #e6daba; }
+.nav-links > a:not(.nav-cta) { font-size: 13px; font-weight: 700; }
+body.hm-text-large .nav-links > a:not(.nav-cta) { color: #17263a; }
+.nav-links > a:not(.nav-cta):hover { opacity: 1; text-decoration: underline; text-underline-offset: .35em; }
+.nav-cta { background: #f4c85a; color: #17263a; border-radius: 3px; }
+.nav-cta:hover { color: #fff; background: #a83220; }
+.menu-toggle { color: #fff; border-color: #fffaf0; }
+.latest-news-strip { background: #f4c85a; color: #17263a; border-color: #17263a; }
+.latest-news-label, .latest-news-arrow { color: #702617; }
+.latest-news-date { color: #34404a; }
+.hero.wrap { margin-top: 24px; margin-bottom: 0; padding: clamp(25px, 3vw, 48px); background: #17263a; color: #fffaf0; }
+.hero-top .pill, .hero-top p { color: #f4c85a; }
+.hero-title, .section-head h2, .section-heading h2, .about-copy h3, .schedule-grid h2, .faq h2, .join h2, .concert-copy h2 { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; font-weight: 800; letter-spacing: .01em; }
+.hero-title { font-size: clamp(35px, 3.6vw, 54px); line-height: 1.5; }
+.hero-bottom p { color: #fffaf0; font-size: 16px; line-height: 1.9; }
+.hero-links .button { border-radius: 3px; background: #f4c85a; color: #17263a; border: 1px solid #f4c85a; }
+.hero-links .button.light { background: transparent; color: #fffaf0; border-color: #fffaf0; }
+.hero-links .button:hover, .hero-links .button.light:hover { background: #fffaf0; color: #17263a; border-color: #fffaf0; }
+.hero-image { border: 5px solid #f4c85a; border-radius: 2px; }
+.hero-image-note p, .hero-image-note .hero-photo-caption { color: #fff; font-family: "Noto Sans JP", sans-serif; font-weight: 700; }
+.ticker { display: flex; align-items: center; gap: 18px; padding: 10px max(18px, calc((100% - 1200px) / 2)); background: #b63824; color: #fff; }
+.ticker-window { flex: 1; min-width: 0; overflow: hidden; }
+.ticker-group span { color: #fff; font-size: 11px; letter-spacing: .08em; }
+.ticker-group b { color: #f4c85a; }
+.ticker-control { display: none; flex: 0 0 auto; min-height: 44px; padding: 7px 12px; background: #fffaf0; color: #17263a; border: 1px solid #17263a; border-radius: 3px; cursor: pointer; font-size: 12px; font-weight: 700; }
+body.hm-motion-standard .ticker-control:not([hidden]) { display: block; }
+.ticker.is-paused .ticker-track { animation-play-state: paused !important; }
+.section-head h2, .section-heading h2, .schedule-grid h2, .faq h2, .join h2 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.4; }
+.about-copy h3 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.5; }
+.eyebrow { color: #a13220; font-weight: 800; }
+.hero-bottom p, .about-copy > p, .section-head p, .music-intro, .activity-card p, .schedule-lead, .schedule-note, .faq-answer p { font-size: 16px; color: #304252; }
+.hero .hero-bottom p { color: #fffaf0; }
+.about-visual img { border: 6px solid #f4c85a; }
+.about-copy h3 em { color: #a13220; }
+.activities { background: #17263a; color: #fffaf0; }
+.activities .eyebrow, .activities .activity-number { color: #f4c85a; }
+.activities .section-head p, .activities .activity-card p { color: #fffaf0; }
+.activities .activity-card { color: #fffaf0; border-color: #8e9a9f; }
+.activities .activity-card:hover, .activities .activity-card:focus-visible { background: #263b52; }
+.activities .activity-card h3 { font-weight: 800; }
+.activities .button { background: #f4c85a; color: #17263a; }
+.music-grid { border-color: #9eaaaf; }
+.music-item { border-color: #9eaaaf; }
+.music-item span, .music-item small, .stat span { color: #3e5060; }
+.music-item:hover, .music-item:focus-visible { background: #f4c85a; border-color: #17263a; transform: none; }
+.music-item strong { font-weight: 800; }
+.concert-panel { background: #17263a; }
+.concert-copy .eyebrow { color: #f4c85a; }
+.concert-copy .button { background: #f4c85a; color: #17263a; }
+.concert-art { background: radial-gradient(circle at 70% 25%,rgba(244,200,90,.42),transparent 30%),linear-gradient(145deg,#bd4129,#822c20 58%,#17263a); }
+.concert-art-word strong { color: #fff4cb; }
+#news .news-list { display: grid; overflow: visible; gap: 0; padding: 0; }
+#news .news-card { min-width: 0; width: 100%; border: 0; border-bottom: 1px solid #9eaaaf; border-radius: 0; background: transparent; color: #17263a; }
+#news .news-card:hover, #news .news-card:focus-visible { background: #f5e6b7; box-shadow: none; transform: none; }
+#news .news-date { color: #394a59; }
+#news .news-category, #news .news-arrow { color: #922c1e; }
+.faq { background: #f5e8c8; }
+.join { background: #f4c85a; color: #17263a; }
+.join .eyebrow { color: #702617; }
+.footer { background: #17263a; }
+.button, .pill, .schedule-more, .music-item { text-decoration-thickness: 1px; }
+.button:focus-visible, .pill:focus-visible, .music-item:focus-visible, .activity-card:focus-visible, .nav-links a:focus-visible, .menu-toggle:focus-visible, .ticker-control:focus-visible, summary:focus-visible, #news .news-card:focus-visible { outline: 3px solid #b63824; outline-offset: 4px; }
+.activities .activity-card:focus-visible, .header a:focus-visible, .menu-toggle:focus-visible { outline-color: #f4c85a; }
+@media (prefers-reduced-motion: no-preference) {
+  body.hm-motion-standard .hero-image { animation: stage-arrival 1.25s cubic-bezier(.2,.7,.2,1) both; }
+  body.hm-motion-standard .ticker-track { animation: ticker 48s linear infinite; }
+  .button span, .news-arrow, .latest-news-arrow { transition: transform .2s ease; }
+  .button:hover span, .button:focus-visible span, .news-card:hover .news-arrow, .news-card:focus-visible .news-arrow { transform: translate(4px,-3px); }
+  .activity-card, .music-item { transition: background-color .2s ease, color .2s ease; }
+}
+@keyframes stage-arrival { from { transform: translateY(16px) scale(.985); } to { transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-control { display: none !important; }
+  .ticker-track { animation: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+@media (max-width: 1000px) {
+  .nav-links { background: #fffaf0; }
+  .nav-links > a:not(.nav-cta) { color: #17263a; }
+  .nav-links > a:not(.nav-cta):hover { text-decoration: underline; }
+}
+@media (max-width: 850px) {
+  .hero.wrap { padding: 24px; }
+  .hero-image { min-height: 280px; }
+}
+@media (max-width: 650px) {
+  .hero.wrap { padding: 22px 18px; margin-top: 16px; }
+  .hero-title { font-size: clamp(25px, 6.6vw, 31px); letter-spacing: 0; }
+  .hero-image { min-height: 250px; }
+  .ticker { gap: 10px; padding: 8px 12px; }
+  .ticker-control { padding: 6px 9px; font-size: 11px; }
+  #news .news-card { grid-template-columns: auto minmax(0,1fr) auto; gap: 8px; }
+  #news .news-category { grid-column: 1 / -1; }
+  #news .news-card strong { font-size: 15px; }
+}
+body.hamoso-high-contrast .header, body.hamoso-high-contrast .hero, body.hamoso-high-contrast .activities, body.hamoso-high-contrast .concert-panel, body.hamoso-high-contrast .concert-copy, body.hamoso-high-contrast .faq, body.hamoso-high-contrast .join, body.hamoso-high-contrast .footer { background: #fff !important; color: #111 !important; }
+body.hamoso-high-contrast .brand-text strong, body.hamoso-high-contrast .brand-text small, body.hamoso-high-contrast .hero-top .pill, body.hamoso-high-contrast .activity-number, body.hamoso-high-contrast .eyebrow { color: #111 !important; }
+body.hamoso-high-contrast .hero-links .button, body.hamoso-high-contrast .activities .button, body.hamoso-high-contrast .concert-copy .button, body.hamoso-high-contrast .nav-cta { background: #fff !important; border: 1px solid #333 !important; color: #0645ad !important; }
+body.hamoso-high-contrast .hero-image-note { background: #fff; color: #111 !important; }
+body.hamoso-high-contrast .hero-image-note p { color: #111 !important; }
+body.hamoso-high-contrast .menu-toggle { color: #111; border-color: #111; }
+body.hamoso-high-contrast .ticker, body.hamoso-high-contrast .concert-art { background: #fff !important; color: #111 !important; }
+body.hamoso-high-contrast .ticker-group b, body.hamoso-high-contrast .concert-art-word strong { color: #111 !important; }
+body.hamoso-high-contrast .activities .activity-card:hover, body.hamoso-high-contrast .activities .activity-card:focus-visible { background: #fff !important; }

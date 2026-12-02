@@ -1,0 +1,108 @@
+/* Shared identity for the public subpages; content and managed data remain unchanged. */
+:root {
+  --sub-ink: #17263a;
+  --sub-paper: #fffaf0;
+  --sub-rust: #bf3e27;
+  --sub-gold: #f4c85a;
+  --sub-line: #a9a99e;
+}
+body:not(.hamoso-high-contrast) {
+  background: var(--sub-paper) !important;
+  color: var(--sub-ink);
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+body:not(.hamoso-high-contrast)::before,
+body:not(.hamoso-high-contrast)::after { opacity: 0 !important; }
+main, main section, main article { animation: none !important; }
+main h1, main h2, main h3, .detail-intro {
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif !important;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.4;
+}
+main h1 { font-size: clamp(2.25rem, 5vw, 4.25rem); }
+main p, main li { line-height: 1.9; }
+body:not(.hamoso-high-contrast) :is(.intro, .lead, .card p, .detail p, .season p, .note p, .notice, .info-card p, .info-card li) { color: #28394a; }
+.eyebrow, .detail-role, .card-number, .weekday, .season .label { color: #942f20; }
+header, .site-header { border-bottom: 1px solid #c9c2b4; }
+.back, .back-link { color: #17263a; text-decoration: underline; text-underline-offset: .25em; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid #bf3e27 !important;
+  outline-offset: 4px;
+}
+.cta, .button {
+  min-height: 48px;
+  background: var(--sub-ink);
+  color: #fff;
+  border: 2px solid var(--sub-ink);
+  border-radius: 3px;
+  text-decoration: none;
+}
+.cta:hover, .button:hover { background: #314765; border-color: #314765; }
+body.hamoso-high-contrast .cta, body.hamoso-high-contrast .button {
+  background: #fff !important;
+  border-color: #111 !important;
+}
+
+/* A moving accent introduces the section without hiding or shifting its text. */
+main > .eyebrow::after, main .hero > .eyebrow::after, .detail-role::after {
+  content: "";
+  display: block;
+  width: 62px;
+  height: 5px;
+  margin-top: 15px;
+  background: linear-gradient(90deg, var(--sub-rust) 0 68%, var(--sub-gold) 68%);
+  transform-origin: left;
+  animation: sub-accent-in .65s ease-out both;
+}
+@keyframes sub-accent-in { from { transform: scaleX(.55); } to { transform: scaleX(1); } }
+
+/* Activity stories read as three bands rather than identical floating cards. */
+.sub-activity .cards { border-top: 2px solid var(--sub-ink); }
+.sub-activity .card { border-bottom: 1px solid #b8ae9e; padding: 30px 0; }
+.sub-activity .card .num { color: #942f20; font-weight: 800; }
+.sub-activity .card .symbol { color: var(--sub-rust); }
+.sub-activity .card h2 { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+.sub-activity .note { border-bottom: 0; border-left: 5px solid var(--sub-gold); padding: 12px 20px; background: #f5ead4; }
+
+/* The whole instrument entry is a link; underline and motion make that clear. */
+.sub-parts .grid { gap: 0 28px; border-top: 2px solid var(--sub-ink); }
+.sub-parts .card { padding: 24px 16px; border-bottom: 1px solid #b8ae9e; animation: none !important; opacity: 1; transition: background-color .2s ease, transform .2s ease; }
+.sub-parts .card:nth-child(4n + 2), .sub-parts .card:nth-child(4n + 3) { background: #f5ead4; }
+.sub-parts .card h2 { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+.sub-parts .card-cta { color: #942f20; text-decoration: underline; text-underline-offset: .2em; }
+.sub-parts .card:hover { background: #f6e2ad; transform: translateY(-3px); }
+.sub-part-detail .detail-intro { font-size: clamp(1.1rem, 2.1vw, 1.4rem); }
+.sub-part-detail .detail-aside { border-top: 4px solid var(--sub-rust); }
+
+/* The dated event is the only linked seasonal item, so it gets a clear link treatment. */
+.sub-schedule .days { border-top: 2px solid var(--sub-ink); }
+.sub-schedule .day { border-bottom: 1px solid #b8ae9e; }
+.sub-schedule .time { color: var(--sub-ink); font-weight: 800; }
+.sub-schedule .season { border-top: 1px solid #b8ae9e; }
+.sub-schedule .season h3 { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+.sub-schedule a.season { background: #f9e9be; padding: 20px; text-decoration: underline; text-underline-offset: .22em; transition: background-color .2s ease, transform .2s ease; }
+.sub-schedule a.season:hover { background: #f4d986; transform: translateY(-3px); }
+.sub-schedule .notice { border-color: var(--sub-rust); }
+
+.sub-contact .form-panel { border: 1px solid #9f998c; background: #fff; }
+.sub-contact .info-card { border-top: 2px solid var(--sub-ink); }
+.sub-contact .info-card h2 { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+.sub-contact :is(.form-fallback a, .contact-persons a, .social-links a) { color: #8a2d20; text-decoration: underline; text-underline-offset: .2em; }
+.sub-contact .notice { border-color: var(--sub-gold); }
+
+@media (max-width: 680px) {
+  .sub-parts .card { padding: 22px 12px; }
+  .sub-parts .card:nth-child(odd) { background: transparent; }
+  .sub-parts .card:nth-child(even) { background: #f5ead4; }
+  .sub-activity .note { padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main > .eyebrow::after, main .hero > .eyebrow::after, .detail-role::after { animation: none; }
+  .sub-parts .card, .sub-schedule a.season { transition: none; }
+  .sub-parts .card:hover, .sub-schedule a.season:hover { transform: none; }
+}
+body.hm-motion-reduced :is(.eyebrow, .detail-role)::after,
+body.hm-lightweight :is(.eyebrow, .detail-role)::after { animation: none !important; }
+body.hm-motion-reduced :is(.card, a.season), body.hm-lightweight :is(.card, a.season) { transition: none !important; }
+body.hm-motion-reduced :is(.card, a.season):hover, body.hm-lightweight :is(.card, a.season):hover { transform: none !important; }
