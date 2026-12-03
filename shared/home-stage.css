@@ -35,9 +35,6 @@ body.hm-text-large .nav-links > a:not(.nav-cta) { color: #17263a; }
 .ticker-window { flex: 1; min-width: 0; overflow: hidden; }
 .ticker-group span { color: #fff; font-size: 11px; letter-spacing: .08em; }
 .ticker-group b { color: #f4c85a; }
-.ticker-control { display: none; flex: 0 0 auto; min-height: 44px; padding: 7px 12px; background: #fffaf0; color: #17263a; border: 1px solid #17263a; border-radius: 3px; cursor: pointer; font-size: 12px; font-weight: 700; }
-body.hm-motion-standard .ticker-control:not([hidden]) { display: block; }
-.ticker.is-paused .ticker-track { animation-play-state: paused !important; }
 .section-head h2, .section-heading h2, .schedule-grid h2, .faq h2, .join h2 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.4; }
 .about-copy h3 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.5; }
 .eyebrow { color: #a13220; font-weight: 800; }
@@ -72,7 +69,7 @@ body.hm-motion-standard .ticker-control:not([hidden]) { display: block; }
 .join .eyebrow { color: #702617; }
 .footer { background: #17263a; }
 .button, .pill, .schedule-more, .music-item { text-decoration-thickness: 1px; }
-.button:focus-visible, .pill:focus-visible, .music-item:focus-visible, .activity-card:focus-visible, .nav-links a:focus-visible, .menu-toggle:focus-visible, .ticker-control:focus-visible, summary:focus-visible, #news .news-card:focus-visible { outline: 3px solid #b63824; outline-offset: 4px; }
+.button:focus-visible, .pill:focus-visible, .music-item:focus-visible, .activity-card:focus-visible, .nav-links a:focus-visible, .menu-toggle:focus-visible, summary:focus-visible, #news .news-card:focus-visible { outline: 3px solid #b63824; outline-offset: 4px; }
 .activities .activity-card:focus-visible, .header a:focus-visible, .menu-toggle:focus-visible { outline-color: #f4c85a; }
 @media (prefers-reduced-motion: no-preference) {
   body.hm-motion-standard .hero-image { animation: stage-arrival 1.25s cubic-bezier(.2,.7,.2,1) both; }
@@ -83,7 +80,6 @@ body.hm-motion-standard .ticker-control:not([hidden]) { display: block; }
 }
 @keyframes stage-arrival { from { transform: translateY(16px) scale(.985); } to { transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .ticker-control { display: none !important; }
   .ticker-track { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
@@ -101,7 +97,6 @@ body.hm-motion-standard .ticker-control:not([hidden]) { display: block; }
   .hero-title { font-size: clamp(25px, 6.6vw, 31px); letter-spacing: 0; }
   .hero-image { min-height: 250px; }
   .ticker { gap: 10px; padding: 8px 12px; }
-  .ticker-control { padding: 6px 9px; font-size: 11px; }
   #news .news-card { grid-template-columns: auto minmax(0,1fr) auto; gap: 8px; }
   #news .news-category { grid-column: 1 / -1; }
   #news .news-card strong { font-size: 15px; }
@@ -247,11 +242,34 @@ body :is(.eyebrow, .weekday, .card-number, .news-date, .concert-date strong) {
   .stage-meter i:nth-child(2n) { animation-delay: -.4s !important; }
   .stage-meter i:nth-child(3n) { animation-delay: -.7s !important; }
   .stage-meter i:last-child { animation-delay: -.2s !important; }
-  body:has(.ticker.is-paused) :is(.hero.wrap, .stage-meter i) {
-    animation-play-state: paused !important;
-  }
+
 }
 @keyframes stage-level {
   from { transform: scaleY(.26); }
   to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.hm-motion-standard:not(.hamoso-high-contrast) .hero-image {
+    overflow: hidden;
+  }
+  body.hm-motion-standard:not(.hamoso-high-contrast) .hero-image::before {
+    content: "";
+    position: absolute;
+    inset: -20% -45%;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 35%, rgb(255 214 123 / 22%) 44%, rgb(255 242 196 / 55%) 49%, transparent 58%);
+    animation: concert-beam 5s ease-in-out infinite alternate;
+  }
+  .hm-reveal-enabled body.hm-motion-standard .concert-panel.visible .concert-photo img {
+    animation: concert-print-in .95s cubic-bezier(.16,1,.3,1) both;
+  }
+}
+@keyframes concert-beam {
+  from { transform: translateX(-35%); }
+  to { transform: translateX(35%); }
+}
+@keyframes concert-print-in {
+  from { transform: translateY(32px) rotate(-3deg) scale(.92); }
+  to { transform: none; }
 }
