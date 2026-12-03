@@ -70,19 +70,7 @@ assert.equal(navigations.pop(), "https://example.test/admin/login.html");
 for (let i = 0; i < 7; i++) listeners["document:click"]({ target: new Element(true), preventDefault() {} });
 assert.equal(navigations.pop(), "https://example.test/admin/login.html", "seven-tap entry remains available");
 
-const ticker = { paused: false, classList: { toggle(name) { assert.equal(name, "is-paused"); ticker.paused = !ticker.paused; return ticker.paused; } } };
-const tickerButton = node("button");
-tickerButton.hidden = true;
-const tickerDocument = {
-  querySelector(selector) { return selector === ".ticker" ? ticker : null; },
-  getElementById(id) { return id === "ticker-control" ? tickerButton : null; },
-};
-vm.runInNewContext(script("hamoso-ticker-control"), { document: tickerDocument });
-assert.equal(tickerButton.hidden, false, "the pause control is available when scripting runs");
-tickerButton.listeners.click();
-assert.equal(ticker.paused, true);
-assert.equal(tickerButton.textContent, "動きを再開");
-tickerButton.listeners.click();
-assert.equal(ticker.paused, false);
-assert.equal(tickerButton.textContent, "動きを止める");
-console.log("Home interaction tests passed: accessible video, keyboard-safe admin entry, and pausable motion.");
+assert.doesNotMatch(html, /id="ticker-control"/);
+assert.match(html, /data-hm-motion="reduced"/);
+assert.match(html, /data-hm-motion="standard"/);
+console.log("Home interaction tests passed.");
