@@ -9,13 +9,13 @@
 body:not(.hamoso-high-contrast) {
   background: var(--sub-paper) !important;
   color: var(--sub-ink);
-  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-family: var(--type-rounded);
 }
 body:not(.hamoso-high-contrast)::before,
 body:not(.hamoso-high-contrast)::after { opacity: 0 !important; }
 main, main section, main article { animation: none !important; }
 main h1, main h2, main h3, .detail-intro {
-  font-family: "Noto Sans JP", "Yu Gothic", sans-serif !important;
+  font-family: var(--type-rounded) !important;
   font-weight: 800;
   letter-spacing: .01em;
   line-height: 1.4;
@@ -62,14 +62,14 @@ main > .eyebrow::after, main .hero > .eyebrow::after, .detail-role::after {
 .sub-activity .card { border-bottom: 1px solid #b8ae9e; padding: 30px 0; }
 .sub-activity .card .num { color: #942f20; font-weight: 800; }
 .sub-activity .card .symbol { color: var(--sub-rust); }
-.sub-activity .card h2 { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+.sub-activity .card h2 { font-family: var(--type-rounded); font-weight: 800; }
 .sub-activity .note { border-bottom: 0; border-left: 5px solid var(--sub-gold); padding: 12px 20px; background: #f5ead4; }
 
 /* The whole instrument entry is a link; underline and motion make that clear. */
 .sub-parts .grid { gap: 0 28px; border-top: 2px solid var(--sub-ink); }
 .sub-parts .card { padding: 24px 16px; border-bottom: 1px solid #b8ae9e; animation: none !important; opacity: 1; transition: background-color .2s ease, transform .2s ease; }
 .sub-parts .card:nth-child(4n + 2), .sub-parts .card:nth-child(4n + 3) { background: #f5ead4; }
-.sub-parts .card h2 { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+.sub-parts .card h2 { font-family: var(--type-rounded); font-weight: 800; }
 .sub-parts .card-cta { color: #942f20; text-decoration: underline; text-underline-offset: .2em; }
 .sub-parts .card:hover { background: #f6e2ad; transform: translateY(-3px); }
 .sub-part-detail .detail-intro { font-size: clamp(1.1rem, 2.1vw, 1.4rem); }
@@ -80,14 +80,14 @@ main > .eyebrow::after, main .hero > .eyebrow::after, .detail-role::after {
 .sub-schedule .day { border-bottom: 1px solid #b8ae9e; }
 .sub-schedule .time { color: var(--sub-ink); font-weight: 800; }
 .sub-schedule .season { border-top: 1px solid #b8ae9e; }
-.sub-schedule .season h3 { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+.sub-schedule .season h3 { font-family: var(--type-rounded); font-weight: 800; }
 .sub-schedule a.season { background: #f9e9be; padding: 20px; text-decoration: underline; text-underline-offset: .22em; transition: background-color .2s ease, transform .2s ease; }
 .sub-schedule a.season:hover { background: #f4d986; transform: translateY(-3px); }
 .sub-schedule .notice { border-color: var(--sub-rust); }
 
 .sub-contact .form-panel { border: 1px solid #9f998c; background: #fff; }
 .sub-contact .info-card { border-top: 2px solid var(--sub-ink); }
-.sub-contact .info-card h2 { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+.sub-contact .info-card h2 { font-family: var(--type-rounded); font-weight: 800; }
 .sub-contact :is(.form-fallback a, .contact-persons a, .social-links a) { color: #8a2d20; text-decoration: underline; text-underline-offset: .2em; }
 .sub-contact .notice { border-color: var(--sub-gold); }
 
