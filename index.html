@@ -1658,20 +1658,20 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
     <div class="ticker" aria-label="装飾アニメーション">
   <div class="ticker-window" aria-hidden="true"><div class="ticker-track">
     <div class="ticker-group">
-      <span>MUSIC FOR EVERYONE <b>✳</b></span>
-      <span>HARMONICA SOCIETY <b>✳</b></span>
-      <span>PLAY TOGETHER <b>✳</b></span>
-      <span>MEIJI UNIVERSITY <b>✳</b></span>
-      <span>MAKE SOME NOISE <b>✳</b></span>
-      <span>FIND YOUR SOUND <b>✳</b></span>
+      <span>MUSIC FOR EVERYONE</span>
+      <span>HARMONICA SOCIETY</span>
+      <span>PLAY TOGETHER</span>
+      <span>MEIJI UNIVERSITY</span>
+      <span>MAKE SOME NOISE</span>
+      <span>FIND YOUR SOUND</span>
     </div>
     <div class="ticker-group" aria-hidden="true">
-      <span>MUSIC FOR EVERYONE <b>✳</b></span>
-      <span>HARMONICA SOCIETY <b>✳</b></span>
-      <span>PLAY TOGETHER <b>✳</b></span>
-      <span>MEIJI UNIVERSITY <b>✳</b></span>
-      <span>MAKE SOME NOISE <b>✳</b></span>
-      <span>FIND YOUR SOUND <b>✳</b></span>
+      <span>MUSIC FOR EVERYONE</span>
+      <span>HARMONICA SOCIETY</span>
+      <span>PLAY TOGETHER</span>
+      <span>MEIJI UNIVERSITY</span>
+      <span>MAKE SOME NOISE</span>
+      <span>FIND YOUR SOUND</span>
     </div>
   </div></div>
 
@@ -1713,7 +1713,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
           <div class="about-stamp">
             <small>LET'S PLAY</small>
             <strong>TOGETHER!</strong>
-            <small>HAMO-SO ✳</small>
+            <small>HAMO-SO</small>
           </div>
         </div>
       </div>
@@ -1755,7 +1755,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
 
           <a class="activity-card reveal" href="activities/index.html" aria-label="合宿・交流イベントの詳細を見る">
             <span class="activity-number">03 — CAMP & MORE</span>
-            <div class="activity-icon">✳</div>
+            
             <h3>合宿・交流イベント</h3>
             <p>
               音楽だけでなく、仲間との交流もサークルの楽しみ。
@@ -2294,6 +2294,19 @@ const dateSortValue = value => {
     const data = result && result.content;
     if (!data || typeof data !== "object") return;
 
+    const home = data.homepage || {};
+    const photo = document.querySelector(".hero-image");
+    if (home.photo && /^https:\/\//i.test(home.photo)) photo.style.backgroundImage = "url(" + JSON.stringify(home.photo) + ")";
+    if (home.alt) photo.setAttribute("aria-label", home.alt);
+    const strip = document.querySelector(".latest-news-strip");
+    if (home.newsTitle) strip.querySelector(".latest-news-title").textContent = home.newsTitle;
+    if (home.newsDate) {
+      const date = strip.querySelector("time");
+      date.dateTime = home.newsDate;
+      date.textContent = home.newsDate.replaceAll("-", ".");
+    }
+    if (home.newsUrl && /^https:\/\//i.test(home.newsUrl)) strip.href = home.newsUrl;
+    if (home.newsTitle || home.newsDate) strip.removeAttribute("aria-label");
     const activities = data.activities || {};
     if (activities.title) {
       const title = document.querySelector("#activities .section-head h2");

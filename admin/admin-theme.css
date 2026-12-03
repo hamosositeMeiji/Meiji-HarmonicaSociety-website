@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=WDXL+Lubrifont+JP+N&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap");
+:root { --paper:#fffaf0; --ink:#17263a; --muted:#505b68; --dark:#33445a; --line:#d6cfbf; --green:#f4c85a; }
+body { font-family:"Zen Maru Gothic",sans-serif; background:var(--paper); color:var(--ink); }
+button,input,textarea,select { font-family:inherit; }
+header { background:#17263a; color:#fffaf0; }
+header .brand small { color:#f4c85a; }
+header button, header .logout { color:#17263a; background:#fffaf0; }
+h1 { font-family:"Dela Gothic One",sans-serif; font-weight:400; }
+.eyebrow,.brand small { font-family:"WDXL Lubrifont JP N",sans-serif; }
+.card,.panel { border-radius:6px; }
+a.card:hover { border-color:#9d762d; }
+.notice { background:linear-gradient(115deg,#fff2c9,#fffaf0); border-color:#d6c493; }
+.notice .preview { margin-top:.7rem; }
+:focus-visible { outline:3px solid #387bb4; outline-offset:3px; }
