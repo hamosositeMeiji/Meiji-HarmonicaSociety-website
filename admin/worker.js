@@ -419,6 +419,8 @@ async function handle(request, env) {
     const limits = { photo: 500, alt: 180, newsTitle: 150, newsDate: 10, newsUrl: 500, title: 120, text: 5000 };
     const fields = Object.fromEntries(Object.keys(limits).map(name => [name,
       (["title", "text"].includes(name) ? saved.recruit : saved.homepage)?.[name] || ""]));
+    const copyKey = name => /^copy_[a-z0-9]{1,7}_[0-9]{1,4}$/.test(name);
+    for (const [name,value] of Object.entries(saved.homepage || {})) if (copyKey(name)) fields[name] = value;
     const canUndo = saved.homeUndo?.revision === revision;
     if (request.method === "GET") return json({ fields, revision, canUndo }, 200, headers);
     const body = await request.json().catch(() => null);
@@ -426,16 +428,17 @@ async function handle(request, env) {
     if (body.undo && !canUndo) return json({ error: "revision_conflict" }, 409, headers);
     const patch = body.undo ? saved.homeUndo.previous : body.changes;
     if (!patch || typeof patch !== "object" || Array.isArray(patch) || !Object.keys(patch).length ||
-        !Object.entries(patch).every(([name, v]) => Object.hasOwn(limits, name) && typeof v === "string" &&
-          v.length <= limits[name] && (!v || !["photo", "newsUrl"].includes(name) || validPartPhotoUrl(v)) &&
+        !Object.entries(patch).every(([name, v]) => (Object.hasOwn(limits, name) || copyKey(name)) && typeof v === "string" &&
+          v.length <= (limits[name] || 5000) && (!v || !["photo", "newsUrl"].includes(name) || validPartPhotoUrl(v)) &&
           (name !== "newsDate" || !v || /^\d{4}-\d{2}-\d{2}$/.test(v)))) return json({ error: "invalid_fields" }, 400, headers);
     const next = String(Number(revision) + 1);
     const previous = {};
     for (const [name, value] of Object.entries(patch)) {
-      previous[name] = fields[name];
+      previous[name] = fields[name] || "";
       const group = ["title", "text"].includes(name) ? "recruit" : "homepage";
       saved[group] ||= {};
-      saved[group][name] = value;
+      if (copyKey(name) && !value) delete saved[group][name];
+      else saved[group][name] = value;
       fields[name] = value;
     }
     if (body.undo) delete saved.homeUndo;
@@ -558,6 +561,7 @@ async function handle(request, env) {
       newsTitle: stringField(home, "newsTitle", 150), newsDate: stringField(home, "newsDate", 10),
       newsUrl: safePublicUrl(home.newsUrl)
     } };
+    for (const [key,value] of Object.entries(home)) if (/^copy_[a-z0-9]{1,7}_[0-9]{1,4}$/.test(key) && typeof value === "string") publicContent.homepage[key] = value.slice(0,5000);
     const partPhotos = {};
     for (const part of PART_PHOTO_KEYS) {
       const slots = source.partPhotos?.[part];
