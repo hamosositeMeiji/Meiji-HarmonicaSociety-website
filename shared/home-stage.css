@@ -137,7 +137,7 @@ body :is(.nav-links > a, .hero-links .button, .hero-photo-caption, .eyebrow) {
 }
 body:not(.hamoso-high-contrast) .hero.wrap {
   background-image:
-    radial-gradient(ellipse at 92% 6%, rgb(244 200 90 / 13%), transparent 50%),
+    radial-gradient(ellipse at 92% 6%, rgb(244 200 90 / 28%), transparent 50%),
     repeating-linear-gradient(140deg, transparent 0 10px, rgb(255 250 240 / 3%) 10px 11px),
     linear-gradient(150deg, #17263a 48%, #22364b);
 }
@@ -157,8 +157,8 @@ body:not(.hamoso-high-contrast) .concert-art {
   body.hm-motion-standard .hero-bottom { animation-delay: .2s; }
 
   body.hm-motion-standard:not(.hamoso-high-contrast) .hero.wrap {
-    background-size: 145% 115%, auto, auto;
-    animation: hamoso-stage-light 2.2s ease-out both;
+    background-size: 190% 120%, auto, auto;
+    animation: hamoso-stage-light 7s ease-in-out infinite alternate;
   }
 
   .hm-reveal-enabled body.hm-motion-standard .reveal.visible {
@@ -224,4 +224,34 @@ body:not(.hamoso-high-contrast) .concert-art {
 body :is(.eyebrow, .weekday, .card-number, .news-date, .concert-date strong) {
   font-family: var(--type-label);
   font-weight: 400;
+}
+
+.stage-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  margin-inline-end: 10px;
+  vertical-align: middle;
+}
+.stage-meter i {
+  width: 4px;
+  height: 75%;
+  background: currentColor;
+}
+.stage-meter i:nth-child(even) { height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  body.hm-motion-standard .stage-meter i {
+    animation: stage-level .9s ease-in-out infinite alternate;
+  }
+  .stage-meter i:nth-child(2n) { animation-delay: -.4s !important; }
+  .stage-meter i:nth-child(3n) { animation-delay: -.7s !important; }
+  .stage-meter i:last-child { animation-delay: -.2s !important; }
+  body:has(.ticker.is-paused) :is(.hero.wrap, .stage-meter i) {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes stage-level {
+  from { transform: scaleY(.26); }
+  to { transform: scaleY(1); }
 }
