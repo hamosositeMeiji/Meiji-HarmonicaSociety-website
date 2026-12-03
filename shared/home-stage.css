@@ -214,28 +214,27 @@ body :is(.eyebrow, .weekday, .card-number, .news-date, .concert-date strong) {
 
 .stage-meter {
   display: inline-flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 32px;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
   margin-inline-end: 10px;
   vertical-align: middle;
 }
 .stage-meter i {
-  width: 6px;
-  transform-origin: bottom;
-  height: 85%;
+  width: 4px;
+  height: 75%;
   background: currentColor;
 }
 .stage-meter i:nth-child(even) { height: 100%; }
 body.hm-motion-standard .stage-meter i {
-  animation: stage-level .72s ease-in-out infinite alternate;
+  animation: stage-level .9s ease-in-out infinite alternate;
 }
 .stage-meter i:nth-child(2n) { animation-delay: -.4s !important; }
 .stage-meter i:nth-child(3n) { animation-delay: -.7s !important; }
 .stage-meter i:last-child { animation-delay: -.2s !important; }
 
 @keyframes stage-level {
-  from { transform: scaleY(.15); }
+  from { transform: scaleY(.26); }
   to { transform: scaleY(1); }
 }
 
@@ -267,3 +266,30 @@ body.hm-motion-standard .hero-image {
 }
 
 body.hm-motion-standard .ticker-track { animation: ticker 48s linear infinite; }
+
+/* A curved staff crosses the viewport at section changes. */
+.page-score {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hm-motion-standard:not(.hamoso-high-contrast) .page-score { display: block; }
+.page-score-wave {
+  position: absolute;
+  inset: 15% -24% auto;
+  height: 58%;
+  opacity: 0;
+}
+.page-score-wave i {
+  position: absolute;
+  inset: 0;
+  border-bottom: 3px solid #b67c37;
+  border-radius: 0 0 50% 50%;
+}
+.page-score-wave i:nth-child(2) { translate: 0 10px; }
+.page-score-wave i:nth-child(3) { translate: 0 20px; }
+.page-score-wave i:nth-child(4) { translate: 0 30px; }
+.page-score-wave i:nth-child(5) { translate: 0 40px; }
