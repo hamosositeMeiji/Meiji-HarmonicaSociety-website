@@ -194,3 +194,28 @@ body:not(.hamoso-high-contrast) .concert-art {
   from { scale: .74; opacity: .45; }
   to { scale: 1; opacity: 1; }
 }
+
+.concert-photo {
+  margin: 0;
+  min-width: 0;
+  min-height: auto;
+  padding: clamp(16px, 3vw, 44px);
+  align-content: center;
+  justify-items: stretch;
+  gap: 10px;
+}
+.concert-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+.concert-photo figcaption {
+  z-index: 1;
+  justify-self: start;
+  padding: 4px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--type-rounded);
+}
