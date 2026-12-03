@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap");
+
 /* Shared editorial styling for news, archives and event pages. */
 :root {
   --paper: #f8f7ef;
@@ -182,4 +184,27 @@ body.hamoso-high-contrast .hero p, body.hamoso-high-contrast .hero .intro { colo
   h1 { font-size: clamp(2rem, 9vw, 2.7rem); }
   .section-heading { align-items: flex-start; flex-wrap: wrap; }
   .news-list .news-card, #news-list .news-card { padding: 22px 0; }
+}
+
+/* Japanese display type and static background details. */
+:root {
+  --type-rounded: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --type-heading: "Tsukushi Old Gothic", "TsukuOldGothicStd-B", "筑紫オールドゴシック", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --type-display: "ten-mincho", "Ten Mincho", "貂明朝", "Noto Serif JP", "Yu Mincho", serif;
+}
+body h1 {
+  font-family: var(--type-display);
+  font-weight: 700;
+}
+body :is(h2, h3) {
+  font-family: var(--type-heading);
+}
+body :is(.back, .back-link, .eyebrow, .date, .cta) {
+  font-family: var(--type-rounded);
+}
+body:not(.hamoso-high-contrast) .hero {
+  background-image:
+    linear-gradient(105deg, rgb(255 250 240 / 72%), transparent 82%),
+    radial-gradient(circle, rgb(23 38 58 / 15%) 1px, transparent 1.25px);
+  background-size: auto, 9px 9px;
 }
