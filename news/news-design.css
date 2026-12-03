@@ -208,3 +208,14 @@ body:not(.hamoso-high-contrast) .hero {
     radial-gradient(circle, rgb(23 38 58 / 15%) 1px, transparent 1.25px);
   background-size: auto, 9px 9px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.hm-motion-reduced, .hm-lightweight) .hero h1 {
+    animation: hamoso-news-title .65s cubic-bezier(.2,.7,.2,1) both;
+  }
+}
+
+@keyframes hamoso-news-title {
+  from { translate: 0 10px; }
+  to { translate: 0 0; }
+}
