@@ -219,3 +219,14 @@ body:not(.hamoso-high-contrast) .hero {
   from { translate: 0 10px; }
   to { translate: 0 0; }
 }
+
+main:has(> figure) > :is(.lead, p:not(.notice)) {
+  max-inline-size: 38em;
+  margin-inline: auto;
+  line-height: 1.95;
+}
+main > figure > figcaption {
+  padding-block: .6em;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--type-rounded);
+}
