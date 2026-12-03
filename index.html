@@ -1585,7 +1585,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       .music-item span { grid-column: 1; grid-row: auto; }
     }
   </style>
-  <link rel="stylesheet" href="shared/home-stage.css?v=2.0.0-score">
+  <link rel="stylesheet" href="shared/home-stage.css?v=2.0.0-phrases">
 </head>
 
 <body>
@@ -2633,19 +2633,28 @@ const dateSortValue = value => {
   const wave = document.querySelector(".page-score-wave");
   if (!wave.animate || !window.IntersectionObserver) return;
   let currentSection;
-  let sweep;
+  const phrases = {
+    activities: { start: "translate(-32%, 8%) rotate(-8deg)", end: "translate(16%, -27%) rotate(2deg)", duration: 920 },
+    music: { start: "translate(22%, 28%) rotate(12deg)", end: "translate(-18%, -32%) rotate(-6deg)", duration: 1520 },
+    concert: { start: "translate(-16%, 45%) rotate(-14deg)", end: "translate(13%, -43%) rotate(4deg)", duration: 2150 }
+  };
+  const tails = [1, .76, 1.12, .88, .64];
+  let playing = [];
   // Use a narrow reading band so tall sections and short screens trigger equally.
   const observer = new IntersectionObserver(entries => {
     const active = entries.find(entry => entry.isIntersecting);
     if (!active || active.target === currentSection) return;
     currentSection = active.target;
-    if (!wave.parentElement.getClientRects().length) return;
-    sweep?.cancel();
-    sweep = wave.animate([
-      { transform: "translate(-28%, 46%) rotate(-15deg)", opacity: 0 },
-      { opacity: .65, offset: .32 },
-      { transform: "translate(25%, -68%) rotate(6deg)", opacity: 0 }
-    ], { duration: 1450, easing: "cubic-bezier(.25,.65,.35,1)" });
+    playing.forEach(animation => animation.cancel());
+    playing = [];
+    const phrase = phrases[currentSection.id];
+    if (!phrase || !wave.parentElement.getClientRects().length) return;
+    wave.dataset.phrase = currentSection.id;
+    playing = Array.from(wave.children, (line, index) => line.animate([
+      { transform: phrase.start, opacity: 0 },
+      { opacity: .52, offset: .26 },
+      { transform: phrase.end, opacity: 0 }
+    ], { duration: phrase.duration * tails[index], delay: index * 30, easing: "ease-out" }));
   }, { rootMargin: "-38% 0px -60% 0px" });
   document.querySelectorAll("main > section").forEach(section => observer.observe(section));
 })();
