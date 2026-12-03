@@ -296,3 +296,51 @@ body.hm-motion-standard .ticker-track { animation: ticker 48s linear infinite; }
 .page-score-wave i:nth-child(3) { inset: 1% -2% 6% 7%; border-bottom-width: 3px; }
 .page-score-wave i:nth-child(4) { inset: -4% 8% 10% -3%; }
 .page-score-wave i:nth-child(5) { inset: 8% 1% -16% 5%; border-bottom-width: 1px; }
+
+/* Keep the moving ink on the paper layer, behind the type and photograph. */
+.hero.wrap { position: relative; isolation: isolate; }
+.hero-phrases {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.hm-motion-standard:not(.hamoso-high-contrast) .hero-phrases { display: block; }
+.hero-phrases i {
+  position: absolute;
+  left: -22%;
+  bottom: 8%;
+  width: 94%;
+  height: 42%;
+  border-bottom: 3px solid #f4c85a;
+  border-radius: 0 0 58% 36%;
+  animation: hero-ink 6.5s ease-in-out -2s infinite;
+}
+.hero-phrases i:nth-child(2) {
+  bottom: 17%;
+  width: 68%;
+  height: 28%;
+  border-width: 1px;
+  border-color: #fffaf0;
+  border-radius: 0 0 25% 74%;
+  animation-duration: 4.8s;
+  animation-delay: -3.6s;
+}
+.hero-phrases i:nth-child(3) {
+  bottom: 53%;
+  width: 115%;
+  height: 54%;
+  border-width: 2px;
+  border-radius: 0 0 78% 22%;
+  animation-duration: 9.3s;
+  animation-delay: -6s;
+  animation-direction: reverse;
+}
+@keyframes hero-ink {
+  0% { transform: translate(-14%, 16%) rotate(8deg); opacity: 0; }
+  22% { opacity: .5; }
+  68% { opacity: .35; }
+  100% { transform: translate(32%, -28%) rotate(-11deg); opacity: 0; }
+}
