@@ -1586,6 +1586,23 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
     }
   </style>
   <link rel="stylesheet" href="shared/home-stage.css?v=2.0.0-hero-score">
+<style>
+.hero.wrap .hero-title { display: contents; }
+.hero-opening { grid-area: title; align-self: center; }
+.hero-freedom { grid-area: photo; align-self: start; justify-self: start; position: relative; z-index: 3; margin-top: 1em; margin-left: -1.3em; padding: 0 .22em .08em; line-height: 1.25; white-space: nowrap; color: #17263a; background: #f4c85a; }
+@keyframes freedom-arrival { from { transform: translateX(-75%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  body.hm-motion-standard .hero-freedom { animation: freedom-arrival 1.15s cubic-bezier(.2,.72,.2,1) both; }
+}
+@media (max-width:850px) {
+  .hero.wrap { grid-template-areas: "meta" "title" "photo" "intro"; }
+  .hero-opening { margin-bottom: .7em; }
+  .hero-freedom { margin: -.4em 0 0 .35em; }
+  .hero-bottom { margin-top: 1.5rem; }
+  @keyframes freedom-arrival { from { transform: translateX(-35%); } to { transform: translateX(0); } }
+}
+body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
+</style>
 </head>
 
 <body>
@@ -1636,7 +1653,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
         <p>明治大学ハーモニカソサエティー</p>
       </div>
 
-      <h1 class="hero-title"><span class="visually-hidden">明治大学ハーモニカソサエティー </span>音楽を、もっと。<br>自由に。</h1>
+      <h1 class="hero-title"><span class="visually-hidden">明治大学ハーモニカソサエティー </span><span class="hero-opening">音楽を、もっと。</span><span class="hero-freedom">自由に。</span></h1>
 
       <div class="hero-bottom">
         <p>
