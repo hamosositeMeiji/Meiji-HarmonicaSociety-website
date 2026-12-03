@@ -130,3 +130,15 @@ body:not(.hamoso-high-contrast) {
     radial-gradient(ellipse at 100% 0%, rgb(244 200 90 / 17%), transparent 36rem),
     repeating-linear-gradient(135deg, transparent 0 12px, rgb(23 38 58 / 2%) 12px 13px) !important;
 }
+
+/* Give page titles a brief entrance while the rest of the page is readable. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.hm-motion-reduced, .hm-lightweight) main h1 {
+    animation: hamoso-subpage-title .65s cubic-bezier(.2,.7,.2,1) both;
+  }
+}
+
+@keyframes hamoso-subpage-title {
+  from { translate: 0 10px; }
+  to { translate: 0 0; }
+}
