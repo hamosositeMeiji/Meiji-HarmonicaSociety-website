@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap");
+
 /* Shared identity for the public subpages; content and managed data remain unchanged. */
 :root {
   --sub-ink: #17263a;
@@ -106,3 +108,25 @@ body.hm-motion-reduced :is(.eyebrow, .detail-role)::after,
 body.hm-lightweight :is(.eyebrow, .detail-role)::after { animation: none !important; }
 body.hm-motion-reduced :is(.card, a.season), body.hm-lightweight :is(.card, a.season) { transition: none !important; }
 body.hm-motion-reduced :is(.card, a.season):hover, body.hm-lightweight :is(.card, a.season):hover { transform: none !important; }
+
+/* Japanese display type and static background details. */
+:root {
+  --type-rounded: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --type-heading: "Tsukushi Old Gothic", "TsukuOldGothicStd-B", "筑紫オールドゴシック", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --type-display: "ten-mincho", "Ten Mincho", "貂明朝", "Noto Serif JP", "Yu Mincho", serif;
+}
+body :is(main h1, .page-title) {
+  font-family: var(--type-display) !important;
+  font-weight: 700;
+}
+body main :is(h2, h3) {
+  font-family: var(--type-heading) !important;
+}
+body :is(nav a, .back-link, .eyebrow, .cta, .button) {
+  font-family: var(--type-rounded);
+}
+body:not(.hamoso-high-contrast) {
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgb(244 200 90 / 17%), transparent 36rem),
+    repeating-linear-gradient(135deg, transparent 0 12px, rgb(23 38 58 / 2%) 12px 13px) !important;
+}
