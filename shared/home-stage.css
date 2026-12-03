@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap");
+
 /* A music-society programme: bold type, clear links and a little stage energy. */
 :root {
   --paper: #fffaf0;
@@ -115,3 +117,32 @@ body.hamoso-high-contrast .menu-toggle { color: #111; border-color: #111; }
 body.hamoso-high-contrast .ticker, body.hamoso-high-contrast .concert-art { background: #fff !important; color: #111 !important; }
 body.hamoso-high-contrast .ticker-group b, body.hamoso-high-contrast .concert-art-word strong { color: #111 !important; }
 body.hamoso-high-contrast .activities .activity-card:hover, body.hamoso-high-contrast .activities .activity-card:focus-visible { background: #fff !important; }
+
+/* Japanese display type and static background details. */
+:root {
+  --type-rounded: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --type-heading: "Tsukushi Old Gothic", "TsukuOldGothicStd-B", "筑紫オールドゴシック", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --type-display: "ten-mincho", "Ten Mincho", "貂明朝", "Noto Serif JP", "Yu Mincho", serif;
+}
+body .hero-title {
+  font-family: var(--type-display);
+  font-weight: 700;
+}
+body :is(.section-head h2, .section-heading h2, .about-copy h3, .schedule-grid h2, .faq h2, .join h2, .concert-copy h2) {
+  font-family: var(--type-heading);
+}
+body :is(.nav-links > a, .hero-links .button, .hero-photo-caption, .eyebrow) {
+  font-family: var(--type-rounded);
+}
+body:not(.hamoso-high-contrast) .hero.wrap {
+  background-image:
+    radial-gradient(ellipse at 92% 6%, rgb(244 200 90 / 13%), transparent 50%),
+    repeating-linear-gradient(140deg, transparent 0 10px, rgb(255 250 240 / 3%) 10px 11px),
+    linear-gradient(150deg, #17263a 48%, #22364b);
+}
+body:not(.hamoso-high-contrast) .concert-art {
+  background-image:
+    radial-gradient(circle at 75% 30%, rgb(255 250 240 / 60%), transparent 55%),
+    radial-gradient(circle, rgb(23 38 58 / 14%) 1px, transparent 1.25px);
+  background-size: auto, 9px 9px;
+}
