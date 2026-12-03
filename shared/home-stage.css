@@ -8,7 +8,7 @@
   --line: #c9c4b6;
 }
 html { background: #fffaf0 !important; }
-body { background: #fffaf0 !important; color: #17263a; font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+body { background: #fffaf0 !important; color: #17263a; font-family: var(--type-rounded); }
 .header { background: #17263a; border-color: #17263a; }
 .brand-text strong, .nav-links > a:not(.nav-cta) { color: #fffaf0; }
 .brand-text small { color: #e6daba; }
@@ -23,14 +23,14 @@ body.hm-text-large .nav-links > a:not(.nav-cta) { color: #17263a; }
 .latest-news-date { color: #34404a; }
 .hero.wrap { margin-top: 24px; margin-bottom: 0; padding: clamp(25px, 3vw, 48px); background: #17263a; color: #fffaf0; }
 .hero-top .pill, .hero-top p { color: #f4c85a; }
-.hero-title, .section-head h2, .section-heading h2, .about-copy h3, .schedule-grid h2, .faq h2, .join h2, .concert-copy h2 { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; font-weight: 800; letter-spacing: .01em; }
+.hero-title, .section-head h2, .section-heading h2, .about-copy h3, .schedule-grid h2, .faq h2, .join h2, .concert-copy h2 { font-family: var(--type-rounded); font-weight: 800; letter-spacing: .01em; }
 .hero-title { font-size: clamp(35px, 3.6vw, 54px); line-height: 1.5; }
 .hero-bottom p { color: #fffaf0; font-size: 16px; line-height: 1.9; }
 .hero-links .button { border-radius: 3px; background: #f4c85a; color: #17263a; border: 1px solid #f4c85a; }
 .hero-links .button.light { background: transparent; color: #fffaf0; border-color: #fffaf0; }
 .hero-links .button:hover, .hero-links .button.light:hover { background: #fffaf0; color: #17263a; border-color: #fffaf0; }
 .hero-image { border: 5px solid #f4c85a; border-radius: 2px; }
-.hero-image-note p, .hero-image-note .hero-photo-caption { color: #fff; font-family: "Noto Sans JP", sans-serif; font-weight: 700; }
+.hero-image-note p, .hero-image-note .hero-photo-caption { color: #fff; font-family: var(--type-rounded); font-weight: 700; }
 .ticker { display: flex; align-items: center; gap: 18px; padding: 10px max(18px, calc((100% - 1200px) / 2)); background: #b63824; color: #fff; }
 .ticker-window { flex: 1; min-width: 0; overflow: hidden; }
 .ticker-group span { color: #fff; font-size: 11px; letter-spacing: .08em; }
