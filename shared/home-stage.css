@@ -151,10 +151,7 @@ body:not(.hamoso-high-contrast) .concert-art {
   body.hm-motion-standard .hero-title { animation-delay: .1s; }
   body.hm-motion-standard .hero-bottom { animation-delay: .2s; }
 
-  body.hm-motion-standard:not(.hamoso-high-contrast) .hero.wrap {
-    background-size: 190% 120%, auto, auto;
-    animation: hamoso-stage-light 7s ease-in-out infinite alternate;
-  }
+
 
   .hm-reveal-enabled body.hm-motion-standard .reveal.visible {
     animation: hamoso-stage-cue .65s cubic-bezier(.2,.7,.2,1) both;
@@ -177,14 +174,11 @@ body:not(.hamoso-high-contrast) .concert-art {
 }
 
 @keyframes hamoso-stage-cue {
-  from { translate: 0 14px; }
+  from { translate: 0 36px; }
   to { translate: 0 0; }
 }
 
-@keyframes hamoso-stage-light {
-  from { background-position: 0 0, 0 0, 0 0; }
-  to { background-position: 100% 0, 0 0, 0 0; }
-}
+
 
 @keyframes hamoso-concert-ring {
   from { scale: .74; opacity: .45; }
@@ -223,21 +217,22 @@ body :is(.eyebrow, .weekday, .card-number, .news-date, .concert-date strong) {
 
 .stage-meter {
   display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: 22px;
+  align-items: flex-end;
+  gap: 4px;
+  height: 32px;
   margin-inline-end: 10px;
   vertical-align: middle;
 }
 .stage-meter i {
-  width: 4px;
-  height: 75%;
+  width: 6px;
+  transform-origin: bottom;
+  height: 85%;
   background: currentColor;
 }
 .stage-meter i:nth-child(even) { height: 100%; }
 @media (prefers-reduced-motion: no-preference) {
   body.hm-motion-standard .stage-meter i {
-    animation: stage-level .9s ease-in-out infinite alternate;
+    animation: stage-level .72s ease-in-out infinite alternate;
   }
   .stage-meter i:nth-child(2n) { animation-delay: -.4s !important; }
   .stage-meter i:nth-child(3n) { animation-delay: -.7s !important; }
@@ -245,7 +240,7 @@ body :is(.eyebrow, .weekday, .card-number, .news-date, .concert-date strong) {
 
 }
 @keyframes stage-level {
-  from { transform: scaleY(.26); }
+  from { transform: scaleY(.15); }
   to { transform: scaleY(1); }
 }
 
@@ -254,26 +249,28 @@ body :is(.eyebrow, .weekday, .card-number, .news-date, .concert-date strong) {
     animation: concert-print-in .95s cubic-bezier(.16,1,.3,1) both;
   }
 }
-/* Keep the beam inside the photograph throughout its sweep. */
-.hero-image .photo-spotlight {
-  position: absolute;
-  z-index: 1;
-  inset: -4% 0 -28%;
-  pointer-events: none;
-  transform-origin: 50% 0;
-  background: conic-gradient(from 155deg at 50% 0%, transparent 0deg, rgba(255,209,106,.45) 7deg, rgba(255,241,184,.78) 20deg, rgba(255,209,106,.45) 34deg, transparent 46deg);
-}
-body.hamoso-high-contrast .photo-spotlight { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  body.hm-motion-standard .photo-spotlight {
-    animation: photo-light-pan 4s ease-in-out -2s infinite alternate;
-  }
-}
-@keyframes photo-light-pan {
-  from { transform: rotate(-21deg); }
-  to { transform: rotate(21deg); }
-}
 @keyframes concert-print-in {
   from { transform: translateY(32px) rotate(-3deg) scale(.92); }
   to { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.hm-motion-standard .hero-title {
+    animation: headline-entry 1.1s cubic-bezier(.16,1,.3,1) both;
+  }
+  body.hm-motion-standard .hero-image {
+    animation: stage-arrival 1s ease-out both, photo-drift 6s ease-in-out 1s infinite alternate;
+  }
+  .hm-reveal-enabled body.hm-motion-standard .section-head.visible h2,
+  .hm-reveal-enabled body.hm-motion-standard .section-heading.visible h2 {
+    animation: headline-entry .85s cubic-bezier(.16,1,.3,1) both;
+  }
+}
+@keyframes headline-entry {
+  from { transform: translateX(-.65em) rotate(-2deg); }
+  to { transform: none; }
+}
+@keyframes photo-drift {
+  from { scale: 1; translate: 0 0; }
+  to { scale: 1.025; translate: 0 -8px; }
 }
