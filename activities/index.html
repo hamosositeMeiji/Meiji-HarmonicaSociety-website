@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=WDXL+Lubrifont+JP+N&amp;family=Zen+Maru+Gothic:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
   <style>
     :root{--paper:#faf9f5;--ink:#242820;--muted:#73776d;--green:#a6b86a;--line:#e5e3d9;--max:1040px}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Noto Sans JP",sans-serif;line-height:1.9}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family: var(--type-rounded);line-height:1.9}
     a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
     header{padding:22px 0;border-bottom:1px solid var(--line)}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.04em}.back{font-size:13px;color:var(--muted)}
     main{padding:78px 0 100px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted)}h1{font-size:clamp(42px,7vw,76px);line-height:1.08;letter-spacing:-.06em;margin:18px 0 24px}h1 .heading-accent{color:#65783d}.intro{max-width:650px;color:var(--muted);font-size:16px;margin-bottom:48px}
@@ -58,9 +58,9 @@ main section,main article,.year-archive,.news-card,.article-card,.info-card,.car
 button,.button{transition:transform .2s ease,background-color .2s ease}button:hover,.button:hover{transform:translateY(-2px)}
 @keyframes hm-page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hm-rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-#hamoso-accessibility{position:fixed;z-index:9999;right:16px;bottom:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 32px);padding:9px 10px;border:1px solid #c9ceb9;border-radius:16px;background:rgba(255,255,250,.96);box-shadow:0 5px 24px rgba(30,40,20,.16);font:600 14px/1.2 sans-serif;color:#26311d}
+#hamoso-accessibility{position:fixed;z-index:9999;right:16px;bottom:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 32px);padding:9px 10px;border:1px solid #c9ceb9;border-radius:16px;background:rgba(255,255,250,.96);box-shadow:0 5px 24px rgba(30,40,20,.16);font:600 14px/1.2 var(--type-rounded, sans-serif);color:#26311d}
 #hamoso-accessibility .hm-a11y-label{font-size:12px;margin:0 2px}
-#hamoso-accessibility button{min-width:34px;min-height:34px;padding:6px 9px;border:1px solid #a7b18e;border-radius:9px;background:#fff;color:#26311d;font:700 14px/1.2 sans-serif;cursor:pointer}
+#hamoso-accessibility button{min-width:34px;min-height:34px;padding:6px 9px;border:1px solid #a7b18e;border-radius:9px;background:#fff;color:#26311d;font:700 14px/1.2 var(--type-rounded, sans-serif);cursor:pointer}
 #hamoso-accessibility button:focus-visible{outline:3px solid #245fc7;outline-offset:3px}
 #hamoso-accessibility button[aria-pressed="true"]{background:#34452b;color:#fff;border-color:#34452b}
 body.hamoso-high-contrast{background:#fff!important;color:#111!important}
@@ -71,15 +71,15 @@ body.hamoso-high-contrast header,body.hamoso-high-contrast .site-header,body.ham
 @media(max-width:520px){#hamoso-accessibility{right:8px;bottom:8px;gap:4px;padding:7px;border-radius:12px}#hamoso-accessibility .hm-a11y-label{display:none}#hamoso-accessibility button{min-width:32px;min-height:32px;padding:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-#hamoso-accessibility{right:18px;bottom:92px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;min-width:154px;border:1px solid #aeb99a;border-radius:16px;background:rgba(255,255,250,.98);box-shadow:0 8px 28px rgba(31,42,24,.22);color:#26311d}#hamoso-accessibility .hm-a11y-label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-align:center;padding-bottom:2px}#hamoso-accessibility button{width:100%;min-height:40px;padding:8px 10px;border:1px solid #8f9d78;border-radius:10px;background:#fff;color:#26311d;font:700 14px/1.2 sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,15,.08)}#hamoso-accessibility button:hover{background:#edf1e5;transform:translateY(-1px)}#hamoso-accessibility button[aria-pressed="true"]{background:#34452b;color:#fff;border-color:#34452b}#hamoso-accessibility button:focus-visible{outline:3px solid #245fc7;outline-offset:3px}@media(max-width:520px){#hamoso-accessibility{right:10px;bottom:84px;min-width:132px;padding:9px;gap:6px}#hamoso-accessibility button{min-height:38px;font-size:13px}}
-#hamoso-accessibility{right:18px;bottom:92px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;min-width:154px;border:1px solid #aeb99a;border-radius:16px;background:rgba(255,255,250,.98);box-shadow:0 8px 28px rgba(31,42,24,.22);color:#26311d}#hamoso-accessibility .hm-a11y-label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-align:center;padding-bottom:2px}#hamoso-accessibility button{width:100%;min-height:40px;padding:8px 10px;border:1px solid #8f9d78;border-radius:10px;background:#fff;color:#26311d;font:700 14px/1.2 sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,15,.08)}#hamoso-accessibility button:hover{background:#edf1e5;transform:translateY(-1px)}#hamoso-accessibility button[aria-pressed="true"]{background:#34452b;color:#fff;border-color:#34452b}#hamoso-accessibility button:focus-visible{outline:3px solid #245fc7;outline-offset:3px}@media(max-width:520px){#hamoso-accessibility{right:10px;bottom:84px;min-width:132px;padding:9px;gap:6px}#hamoso-accessibility button{min-height:38px;font-size:13px}}
+#hamoso-accessibility{right:18px;bottom:92px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;min-width:154px;border:1px solid #aeb99a;border-radius:16px;background:rgba(255,255,250,.98);box-shadow:0 8px 28px rgba(31,42,24,.22);color:#26311d}#hamoso-accessibility .hm-a11y-label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-align:center;padding-bottom:2px}#hamoso-accessibility button{width:100%;min-height:40px;padding:8px 10px;border:1px solid #8f9d78;border-radius:10px;background:#fff;color:#26311d;font:700 14px/1.2 var(--type-rounded, sans-serif);cursor:pointer;box-shadow:0 1px 2px rgba(20,30,15,.08)}#hamoso-accessibility button:hover{background:#edf1e5;transform:translateY(-1px)}#hamoso-accessibility button[aria-pressed="true"]{background:#34452b;color:#fff;border-color:#34452b}#hamoso-accessibility button:focus-visible{outline:3px solid #245fc7;outline-offset:3px}@media(max-width:520px){#hamoso-accessibility{right:10px;bottom:84px;min-width:132px;padding:9px;gap:6px}#hamoso-accessibility button{min-height:38px;font-size:13px}}
+#hamoso-accessibility{right:18px;bottom:92px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;min-width:154px;border:1px solid #aeb99a;border-radius:16px;background:rgba(255,255,250,.98);box-shadow:0 8px 28px rgba(31,42,24,.22);color:#26311d}#hamoso-accessibility .hm-a11y-label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-align:center;padding-bottom:2px}#hamoso-accessibility button{width:100%;min-height:40px;padding:8px 10px;border:1px solid #8f9d78;border-radius:10px;background:#fff;color:#26311d;font:700 14px/1.2 var(--type-rounded, sans-serif);cursor:pointer;box-shadow:0 1px 2px rgba(20,30,15,.08)}#hamoso-accessibility button:hover{background:#edf1e5;transform:translateY(-1px)}#hamoso-accessibility button[aria-pressed="true"]{background:#34452b;color:#fff;border-color:#34452b}#hamoso-accessibility button:focus-visible{outline:3px solid #245fc7;outline-offset:3px}@media(max-width:520px){#hamoso-accessibility{right:10px;bottom:84px;min-width:132px;padding:9px;gap:6px}#hamoso-accessibility button{min-height:38px;font-size:13px}}
 /* SNS buttons are stacked above the accessibility panel to prevent overlap */
 .hamoso-social-float{right:18px!important;bottom:292px!important;display:flex!important;flex-direction:column!important;align-items:center;gap:10px!important}
 .hamoso-social-float a{width:50px;height:50px;border:2px solid rgba(255,255,255,.95);background:#34452b;box-shadow:0 5px 18px rgba(31,42,24,.24)}
 .hamoso-social-float a:hover{background:#56633b}
 #hamoso-accessibility{right:18px;bottom:14px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;min-width:154px;border:1px solid #aeb99a;border-radius:16px;background:rgba(255,255,250,.99);box-shadow:0 8px 28px rgba(31,42,24,.22);color:#26311d}
 #hamoso-accessibility .hm-a11y-label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-align:center;padding-bottom:2px}
-#hamoso-accessibility button{width:100%;min-height:40px;padding:8px 10px;border:1px solid #8f9d78;border-radius:10px;background:#fff;color:#26311d;font:700 14px/1.2 sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,15,.08)}
+#hamoso-accessibility button{width:100%;min-height:40px;padding:8px 10px;border:1px solid #8f9d78;border-radius:10px;background:#fff;color:#26311d;font:700 14px/1.2 var(--type-rounded, sans-serif);cursor:pointer;box-shadow:0 1px 2px rgba(20,30,15,.08)}
 #hamoso-accessibility button[aria-pressed="true"]{background:#34452b;color:#fff;border-color:#34452b}
 #hamoso-accessibility button:focus-visible,.hamoso-social-float a:focus-visible{outline:3px solid #245fc7;outline-offset:3px}
 @media(max-width:600px){.hamoso-social-float{right:12px!important;bottom:264px!important;gap:8px!important}.hamoso-social-float a{width:44px;height:44px}#hamoso-accessibility{right:10px;bottom:10px;min-width:132px;padding:9px;gap:6px}#hamoso-accessibility button{min-height:38px;font-size:13px}}
@@ -172,18 +172,18 @@ body:after{inset:-24% -45%;opacity:.58;background:linear-gradient(112deg,transpa
   <link rel="canonical" href="https://hamosositemeiji.github.io/Meiji-HarmonicaSociety-website/activities/">
   <link rel="stylesheet" href="../shared/visually-hidden.css">
   <style id="activity-editorial">
-    body{font-family:"Noto Sans JP",sans-serif;color:#26382d}
+    body{font-family: var(--type-rounded);color:#26382d}
     body:not(.hamoso-high-contrast){background:#f5f6ef!important;animation:none}
     body:not(.hamoso-high-contrast)::before,body:not(.hamoso-high-contrast)::after{opacity:.12!important}
     main.wrap{max-width:980px}
-    h1{font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:600;font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:.02em;line-height:1.35}
+    h1{font-family: var(--type-rounded);font-weight:600;font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:.02em;line-height:1.35}
     .intro{max-width:42em;color:#405149;font-size:1rem;line-height:2}
     .cards{display:block;border-top:1px solid #aab9aa}
     .card{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:clamp(24px,5vw,64px);padding:32px 0;background:transparent;border:0;border-bottom:1px solid #c1ccbe;border-radius:0}
     .card .num{grid-column:1;font-size:.75rem;letter-spacing:.08em;font-weight:600}
     .card .symbol{grid-column:1;width:auto;height:auto;display:block;margin:12px 0 0;background:none;font-size:1.6rem;line-height:1}
     .card h2,.card p{grid-column:2}
-    .card h2{grid-row:1;margin:0 0 12px;font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(1.3rem,2vw,1.6rem);font-weight:600;letter-spacing:.02em}
+    .card h2{grid-row:1;margin:0 0 12px;font-family: var(--type-rounded);font-size:clamp(1.3rem,2vw,1.6rem);font-weight:600;letter-spacing:.02em}
     .card p{grid-row:2;margin:0;max-width:39em;color:#405149;font-size:1rem;line-height:1.95}
     .note{margin-top:36px;padding:16px 0;background:transparent;border-radius:0;border-bottom:1px solid #c1ccbe}
     .note p{font-size:.9rem;line-height:1.8;color:#405149}
