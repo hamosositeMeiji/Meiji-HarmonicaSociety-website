@@ -279,17 +279,20 @@ body.hm-motion-standard .ticker-track { animation: ticker 48s linear infinite; }
 .hm-motion-standard:not(.hamoso-high-contrast) .page-score { display: block; }
 .page-score-wave {
   position: absolute;
-  inset: 15% -24% auto;
-  height: 58%;
-  opacity: 0;
+  inset: 18% -12% auto;
+  height: 40%;
 }
+.page-score-wave[data-phrase="activities"] { inset: 38% 4% auto -18%; height: 17%; }
+.page-score-wave[data-phrase="concert"] { inset: 4% -23% auto; height: 68%; }
 .page-score-wave i {
   position: absolute;
   inset: 0;
-  border-bottom: 3px solid #b67c37;
-  border-radius: 0 0 50% 50%;
+  opacity: 0;
+  border-bottom: 2px solid #b67c37;
+  border-radius: 0 0 68% 32%;
 }
-.page-score-wave i:nth-child(2) { translate: 0 10px; }
-.page-score-wave i:nth-child(3) { translate: 0 20px; }
-.page-score-wave i:nth-child(4) { translate: 0 30px; }
-.page-score-wave i:nth-child(5) { translate: 0 40px; }
+.page-score-wave[data-phrase="music"] i { border-radius: 0 0 25% 75%; }
+.page-score-wave i:nth-child(2) { inset: 3% 4% -7% 0; border-bottom-width: 1px; }
+.page-score-wave i:nth-child(3) { inset: 1% -2% 6% 7%; border-bottom-width: 3px; }
+.page-score-wave i:nth-child(4) { inset: -4% 8% 10% -3%; }
+.page-score-wave i:nth-child(5) { inset: 8% 1% -16% 5%; border-bottom-width: 1px; }
