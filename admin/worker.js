@@ -411,6 +411,43 @@ async function handle(request, env) {
   }
 
   // Site content editor: private read/write endpoints for activity, media, recruitment and schedule.
+  if (url.pathname === "/api/home-editor" && ["GET", "POST"].includes(request.method)) {
+    if (!await validSession(bearerToken(request), env.SESSION_SECRET, env)) return json({ error: "unauthorized" }, 401, headers);
+    const key = "content:site-content";
+    const saved = await env.LOGIN_LIMITS.get(key, "json") || {};
+    const revision = await env.LOGIN_LIMITS.get(SITE_CONTENT_REVISION_KEY) || "0";
+    const limits = { photo: 500, alt: 180, newsTitle: 150, newsDate: 10, newsUrl: 500, title: 120, text: 5000 };
+    const fields = Object.fromEntries(Object.keys(limits).map(name => [name,
+      (["title", "text"].includes(name) ? saved.recruit : saved.homepage)?.[name] || ""]));
+    const canUndo = saved.homeUndo?.revision === revision;
+    if (request.method === "GET") return json({ fields, revision, canUndo }, 200, headers);
+    const body = await request.json().catch(() => null);
+    if (!body || body.expectedRevision !== revision) return json({ error: "revision_conflict" }, 409, headers);
+    if (body.undo && !canUndo) return json({ error: "revision_conflict" }, 409, headers);
+    const patch = body.undo ? saved.homeUndo.previous : body.changes;
+    if (!patch || typeof patch !== "object" || Array.isArray(patch) || !Object.keys(patch).length ||
+        !Object.entries(patch).every(([name, v]) => Object.hasOwn(limits, name) && typeof v === "string" &&
+          v.length <= limits[name] && (!v || !["photo", "newsUrl"].includes(name) || validPartPhotoUrl(v)) &&
+          (name !== "newsDate" || !v || /^\d{4}-\d{2}-\d{2}$/.test(v)))) return json({ error: "invalid_fields" }, 400, headers);
+    const next = String(Number(revision) + 1);
+    const previous = {};
+    for (const [name, value] of Object.entries(patch)) {
+      previous[name] = fields[name];
+      const group = ["title", "text"].includes(name) ? "recruit" : "homepage";
+      saved[group] ||= {};
+      saved[group][name] = value;
+      fields[name] = value;
+    }
+    if (body.undo) delete saved.homeUndo;
+    else saved.homeUndo = { revision: next, previous };
+    const serialized = JSON.stringify(saved);
+    if (serialized.length > 30000) return json({ error: "content_too_large" }, 413, headers);
+    await snapshotBeforeWrite(env, "site-content", key);
+    await env.LOGIN_LIMITS.put(key, serialized);
+    await env.LOGIN_LIMITS.put(SITE_CONTENT_REVISION_KEY, next);
+    return json({ fields, revision: next, canUndo: !body.undo }, 200, headers);
+  }
+
   if (url.pathname === "/api/site-content" && (request.method === "GET" || request.method === "POST")) {
     const authenticated = await validSession(bearerToken(request), env.SESSION_SECRET, env);
     if (!authenticated) return json({ error: "unauthorized" }, 401, headers);
@@ -439,6 +476,10 @@ async function handle(request, env) {
       const previous = await env.LOGIN_LIMITS.get(siteContentKey, "json");
       if (previous?.partPhotos) content.partPhotos = previous.partPhotos;
     }
+    const existing = await env.LOGIN_LIMITS.get(siteContentKey, "json");
+    delete content.homeUndo;
+    delete content.homepage;
+    if (existing?.homepage) content.homepage = existing.homepage;
     const serialized = JSON.stringify(content);
     if (serialized.length > 30000) return json({ error: "content_too_large" }, 413, headers);
     const safeUrl = value => typeof value === "string" && value.length <= 500 && (!value || /^https:\/\//i.test(value));
@@ -511,7 +552,12 @@ async function handle(request, env) {
       .map(item => Object.fromEntries(fields.map(([key, max]) => [key, stringField(item, key, max)]))) : [];
     const media = source.media && typeof source.media === "object" && !Array.isArray(source.media) ? source.media : {};
     const social = media.social && typeof media.social === "object" && !Array.isArray(media.social) ? media.social : {};
-    const publicContent = {};
+    const home = source.homepage || {};
+    const publicContent = { homepage: {
+      photo: safePublicUrl(home.photo), alt: stringField(home, "alt", 180),
+      newsTitle: stringField(home, "newsTitle", 150), newsDate: stringField(home, "newsDate", 10),
+      newsUrl: safePublicUrl(home.newsUrl)
+    } };
     const partPhotos = {};
     for (const part of PART_PHOTO_KEYS) {
       const slots = source.partPhotos?.[part];
