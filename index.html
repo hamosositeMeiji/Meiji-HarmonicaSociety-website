@@ -2292,6 +2292,7 @@ const dateSortValue = value => {
 </script>
 
 
+<script src="shared/home-copy.js"></script>
 <script id="hamoso-managed-site-content">
 (async function loadManagedSiteContent(){
   const API = "https://hamoso-admin-auth.hamososaitoguanli.workers.dev/api/public/site-content";
@@ -2312,6 +2313,13 @@ const dateSortValue = value => {
     if (!data || typeof data !== "object") return;
 
     const home = data.homepage || {};
+    if (!(window.parent !== window && location.search === "?editor-preview")) {
+      const apply = () => paintHomeCopy(homeCopyRuns(document),home);
+      apply();
+      const observer = new MutationObserver(() => { observer.disconnect(); apply(); watch(); });
+      const watch = () => observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+      if (Object.keys(home).some(key => key.startsWith("copy_"))) watch();
+    }
     const photo = document.querySelector(".hero-image");
     if (home.photo && /^https:\/\//i.test(home.photo)) photo.style.backgroundImage = "url(" + JSON.stringify(home.photo) + ")";
     if (home.alt) photo.setAttribute("aria-label", home.alt);
