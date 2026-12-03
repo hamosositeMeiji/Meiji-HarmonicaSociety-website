@@ -185,7 +185,7 @@ async function handle(request, env) {
 
   if (url.pathname === "/api/session" && request.method === "GET") {
     const ok = await validSession(bearerToken(request), env.SESSION_SECRET, env);
-    return json({ authenticated: ok }, ok ? 200 : 401, headers);
+    return json({ authenticated: ok, homeEditor: ok }, ok ? 200 : 401, headers);
   }
   if (url.pathname === "/api/logout" && request.method === "POST") {
     const token = bearerToken(request);
