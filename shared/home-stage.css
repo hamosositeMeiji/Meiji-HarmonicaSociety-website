@@ -146,3 +146,51 @@ body:not(.hamoso-high-contrast) .concert-art {
     radial-gradient(circle, rgb(23 38 58 / 14%) 1px, transparent 1.25px);
   background-size: auto, 9px 9px;
 }
+
+/* Stagger the opening like a stage entrance, with the copy readable throughout. */
+@media (prefers-reduced-motion: no-preference) {
+  body.hm-motion-standard :is(.hero-top, .hero-title, .hero-bottom) {
+    animation: hamoso-stage-cue .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  body.hm-motion-standard .hero-title { animation-delay: .1s; }
+  body.hm-motion-standard .hero-bottom { animation-delay: .2s; }
+
+  body.hm-motion-standard:not(.hamoso-high-contrast) .hero.wrap {
+    background-size: 145% 115%, auto, auto;
+    animation: hamoso-stage-light 2.2s ease-out both;
+  }
+
+  .hm-reveal-enabled body.hm-motion-standard .reveal.visible {
+    animation: hamoso-stage-cue .65s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .hm-reveal-enabled body.hm-motion-standard .reveal.visible:is(:focus-visible, :focus-within) {
+    animation: none;
+  }
+  .hm-reveal-enabled body.hm-motion-standard .concert-panel.visible .concert-art::before,
+  .hm-reveal-enabled body.hm-motion-standard .concert-panel.visible .concert-art::after {
+    animation: hamoso-concert-ring 1.3s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .hm-reveal-enabled body.hm-motion-standard .concert-panel.visible .concert-art::after {
+    animation-delay: .14s;
+  }
+
+  body.hm-motion-standard #news .news-arrow { transition: translate .2s ease-out; }
+  body.hm-motion-standard #news .news-card:is(:hover, :focus-visible) .news-arrow {
+    translate: 3px -3px;
+  }
+}
+
+@keyframes hamoso-stage-cue {
+  from { translate: 0 14px; }
+  to { translate: 0 0; }
+}
+
+@keyframes hamoso-stage-light {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 100% 0, 0 0, 0 0; }
+}
+
+@keyframes hamoso-concert-ring {
+  from { scale: .74; opacity: .45; }
+  to { scale: 1; opacity: 1; }
+}
