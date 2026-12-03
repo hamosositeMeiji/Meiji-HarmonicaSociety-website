@@ -60,11 +60,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #516b34; outline-offs
 
 /* News is an archive of real activity, so give the stories a reading rhythm. */
 body {
-  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-family: var(--type-rounded);
   line-height: 1.9;
 }
 h1, h2, h3 {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: var(--type-rounded);
   font-weight: 600;
   letter-spacing: .02em;
   line-height: 1.5;
@@ -128,8 +128,8 @@ body.hamoso-high-contrast .cta { background: #fff; border: 1px solid #333; }
   --news-gold: #f4c85a;
 }
 body:not(.hamoso-high-contrast) { background: var(--paper) !important; color: var(--ink); }
-body { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
-h1, h2, h3 { color: var(--ink); font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; font-weight: 800; letter-spacing: .01em; line-height: 1.45; }
+body { font-family: var(--type-rounded); }
+h1, h2, h3 { color: var(--ink); font-family: var(--type-rounded); font-weight: 800; letter-spacing: .01em; line-height: 1.45; }
 h1 { font-size: clamp(2.1rem, 4.5vw, 3.5rem); }
 h2 { line-height: 1.5; }
 .hero p, .intro, .lead, .news-card p, .meta, .date, .notice, .event-label, .details dt, figcaption { color: var(--muted); }
