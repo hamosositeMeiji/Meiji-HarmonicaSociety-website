@@ -7,7 +7,32 @@
   const selectors = {photo:".hero-image", join:"#join .join-inner > div", news:".latest-news-strip"};
   const inputs = ["alt","title","text","newsTitle","newsDate","newsUrl"];
   let saved, draft, revision, canUndo, fallback, previewPhoto, file, busy = false;
-  let part = "photo";
+  let part = "copy", runs = [], selectedKey;
+  function refreshRuns() {
+    runs = homeCopyRuns(doc());
+    const select = $("copyList");
+    select.replaceChildren(...runs.map(run => new Option((draft?.[run.key] || run.original).trim().slice(0,65),run.key)));
+    selectedKey = runs.some(run => run.key === selectedKey) ? selectedKey : (runs.find(run => run.el.closest("h1")) || runs[0])?.key;
+    select.value = selectedKey;
+    showCopy();
+  }
+  function showCopy() {
+    const run = runs.find(item => item.key === selectedKey);
+    if (run) $("copyText").value = draft?.[run.key] || run.original.trim();
+  }
+  $("copyList").onchange = () => {
+    selectedKey = $("copyList").value; showCopy();
+    runs.find(item => item.key === selectedKey)?.el.scrollIntoView({block:"center"});
+  };
+  $("copyText").oninput = () => {
+    const run = runs.find(item => item.key === selectedKey);
+    if (!run || !draft) return;
+    draft[selectedKey] = $("copyText").value || "";
+    paintHomeCopy([run],draft); controls();
+  };
+  function copyChanges() {
+    return Object.fromEntries(Object.entries(draft).filter(([key,value]) => key.startsWith("copy_") && value !== (saved[key] || "")));
+  }
   function message(value) { $("msg").textContent = value; }
   async function api(path, body) {
     const options = {headers:{Authorization:"Bearer " + token}, cache:"no-store"};
@@ -24,7 +49,7 @@
   }
   const doc = () => frame.contentDocument;
   const node = name => doc().querySelector(selectors[name]);
-  function changed() { return !!saved && (file || inputs.some(id => draft[id] !== saved[id])); }
+  function changed() { return !!saved && (file || Object.keys(copyChanges()).length || inputs.some(id => draft[id] !== saved[id])); }
   function controls() {
     $("inputs").disabled = !saved || !fallback || busy;
     $("publish").disabled = !fallback || busy || !changed();
@@ -43,7 +68,7 @@
   }
   function sync() {
     if (fallback && saved) inputs.forEach(id => { $(id).value = draft[id] || fallback[id]; });
-    render(); controls();
+    render(); if (fallback && draft) {paintHomeCopy(runs,draft); showCopy();} controls();
   }
   function select(name, scroll) {
     part = name;
@@ -51,7 +76,7 @@
     document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== part);
     if (fallback) {
       Object.keys(selectors).forEach(key => node(key).classList.toggle("editing",key === part));
-      if (scroll) node(part).scrollIntoView({block:"center"});
+      if (scroll && selectors[part]) node(part).scrollIntoView({block:"center"});
     }
   }
   document.querySelectorAll("[data-part]").forEach(b => b.onclick = () => select(b.dataset.part,true));
@@ -64,18 +89,26 @@
       alt:node("photo").getAttribute("aria-label"),title:node("join").querySelector("h2").textContent,
       text:node("join").querySelector("p").textContent.trim(),newsTitle:node("news").querySelector(".latest-news-title").textContent,
       newsDate:node("news").querySelector("time").dateTime,newsUrl:node("news").href};
+    refreshRuns();
+    new MutationObserver(records => {
+      if (records.some(record => [...record.addedNodes,...record.removedNodes].some(n => n.nodeType === 1 || n.textContent.trim()))) {
+        refreshRuns(); if (draft) paintHomeCopy(runs,draft);
+      }
+    }).observe(doc().body,{childList:true,subtree:true});
     doc().addEventListener("click", event => {
       event.preventDefault();
       const hit = Object.keys(selectors).find(key => node(key).contains(event.target));
-      if (hit) select(hit,false);
+      const run = runs.find(item => item.el === event.target) || runs.find(item => event.target.contains(item.el));
+      if (run) {selectedKey = run.key; $("copyList").value = selectedKey; select("copy",false); showCopy();}
+      else if (hit) select(hit,false);
     },true);
     sync(); select(part,false);
   };
-  frame.src = "../index.html";
+  frame.src = "../index.html?editor-preview";
   for (const mode of ["mobile","desktop"]) $(mode).onclick = () => {
     frame.classList.toggle("mobile",mode === "mobile");
     for (const id of ["mobile","desktop"]) $(id).setAttribute("aria-pressed",id === mode);
-    if (fallback) node(part).scrollIntoView({block:"center"});
+    if (fallback && selectors[part]) node(part).scrollIntoView({block:"center"});
   };
   inputs.forEach(id => $(id).oninput = () => {
     draft[id] = $(id).value.trim();
@@ -116,6 +149,7 @@
         });
         draft.photoUploaded = (await api("/api/media",{type:file.type,data})).url;
       }
+      Object.assign(changes,copyChanges());
       if (file) changes.photo = draft.photoUploaded;
       accept(await api("/api/home-editor", {expectedRevision:revision,...(undo ? {undo:true} : {changes})}));
       message(undo ? "直前の公開を元に戻しました。" : "公開しました。公開サイトで確認できます。");
