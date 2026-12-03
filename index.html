@@ -1585,7 +1585,7 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
       .music-item span { grid-column: 1; grid-row: auto; }
     }
   </style>
-  <link rel="stylesheet" href="shared/home-stage.css?v=2.0.0-page-motion">
+  <link rel="stylesheet" href="shared/home-stage.css?v=2.0.0-motion-choice">
 </head>
 
 <body>
@@ -2180,15 +2180,7 @@ const dateSortValue = value => {
     // スクロール表示：対応ブラウザかつ動きを許可した場合だけ有効化する。
     // 古いSafari、軽量表示、動きを減らす設定では最初から全要素を表示する。
     const revealItems = document.querySelectorAll(".reveal");
-    let savedMotion = "";
-    try { savedMotion = localStorage.getItem("hm-motion-mode") || ""; } catch (_) {}
-    const systemPrefersReduced = !!(window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const motionAllowed = savedMotion
-      ? savedMotion === "standard"
-      : !systemPrefersReduced;
-
-    if ("IntersectionObserver" in window && motionAllowed) {
+    if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -2225,7 +2217,12 @@ const dateSortValue = value => {
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!bar.hidden){bar.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','表示設定を開く');toggle.focus();}});
  let size='normal',high=false,motion='';
  try{size=localStorage.getItem('hm-text-size')||'normal';high=localStorage.getItem('hm-high-contrast')==='true';motion=localStorage.getItem('hm-motion-mode')||''}catch(e){}
- if(!motion)motion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'standard';
+ const systemMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ let explicitMotion=Boolean(motion);
+ if(!explicitMotion)motion=systemMotion?.matches?'reduced':'standard';
+ systemMotion?.addEventListener?.('change',event=>{
+  if(!explicitMotion){motion=event.matches?'reduced':'standard';apply();}
+ });
  const scales={small:0.85,normal:1,large:1.3};
  const textSelector='h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption,blockquote,summary,a,button,input,select,textarea,small,strong,em,b,i,span,div';
  const targets=Array.from(body.querySelectorAll(textSelector)).filter(el=>el!==bar&&!bar.contains(el)&&(el.children.length===0||el.matches('h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption,blockquote,summary,a,button,input,select,textarea,small')));
@@ -2265,7 +2262,7 @@ const dateSortValue = value => {
  }
  bar.querySelectorAll('[data-hm-size]').forEach(b=>b.addEventListener('click',()=>{size=b.dataset.hmSize;try{localStorage.setItem('hm-text-size',size)}catch(e){}apply()}));
  contrast.addEventListener('click',()=>{high=!high;try{localStorage.setItem('hm-high-contrast',String(high))}catch(e){}apply()});
- bar.querySelectorAll('[data-hm-motion]').forEach(b=>b.addEventListener('click',()=>{motion=b.dataset.hmMotion;try{localStorage.setItem('hm-motion-mode',motion)}catch(e){}apply()}));
+ bar.querySelectorAll('[data-hm-motion]').forEach(b=>b.addEventListener('click',()=>{explicitMotion=true;motion=b.dataset.hmMotion;try{localStorage.setItem('hm-motion-mode',motion)}catch(e){}apply()}));
  let resizeFrame=0;
  window.addEventListener('resize',()=>{
   if(resizeFrame)window.cancelAnimationFrame(resizeFrame);
