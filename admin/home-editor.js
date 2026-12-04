@@ -137,6 +137,7 @@
   }
   async function commit(undo) {
     busy = true; controls();
+    message(undo ? "直前の公開を元に戻しています…" : "変更を公開しています…");
     try {
       const changes = Object.fromEntries(inputs.filter(id => draft[id] !== saved[id]).map(id => [id,draft[id]]));
       if (!undo && changes.newsUrl && !/^https:\/\//i.test(changes.newsUrl)) throw Error("記事のリンク先は https:// で入力してください。");
@@ -147,10 +148,14 @@
           reader.onerror = () => reject(Error("写真を読み込めません。"));
           reader.readAsDataURL(file);
         });
+        message("写真をアップロードしています…");
         draft.photoUploaded = (await api("/api/media",{type:file.type,data})).url;
       }
       Object.assign(changes,copyChanges());
-      if (file) changes.photo = draft.photoUploaded;
+      if (file) {
+        changes.photo = draft.photoUploaded;
+        message("写真を含む変更を公開しています…");
+      }
       accept(await api("/api/home-editor", {expectedRevision:revision,...(undo ? {undo:true} : {changes})}));
       message(undo ? "直前の公開を元に戻しました。" : "公開しました。公開サイトで確認できます。");
     } catch (error) { message(error.message); }
