@@ -2667,14 +2667,15 @@ const dateSortValue = value => {
     curtain = document.createElement("div");
     curtain.className = "admin-entry-curtain";
     curtain.setAttribute("aria-hidden", "true");
+    const timingScale = 2;
     for (const [delay, duration] of [[75,330],[35,390],[0,345],[50,350],[95,360],[130,355]]) {
       const panel = document.createElement("i");
-      panel.style.setProperty("--delay", delay + "ms");
-      panel.style.setProperty("--duration", duration + "ms");
+      panel.style.setProperty("--delay", delay * timingScale + "ms");
+      panel.style.setProperty("--duration", duration * timingScale + "ms");
       curtain.append(panel);
     }
     document.body.append(curtain);
-    window.setTimeout(() => window.location.assign(adminPath), 500);
+    window.setTimeout(() => window.location.assign(adminPath), 500 * timingScale);
   }
   window.addEventListener("pageshow", () => { curtain?.remove(); curtain = null; });
 
