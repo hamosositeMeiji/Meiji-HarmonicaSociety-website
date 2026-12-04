@@ -1603,7 +1603,13 @@ body.hm-motion-reduced #hm-fluid-canvas,body.hm-lightweight #hm-fluid-canvas{ani
 }
 body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
 </style>
-</head>
+<style>
+@media(min-width:851px){.hero.wrap{padding-right:0}.hero-top{padding-right:3vw}}
+@media(max-width:850px){.hero-bottom{display:flex;flex-direction:column}.hero-bottom .hero-links{order:-1;margin:0 0 1rem}}
+.part-view{width:min(640px,94vw);max-height:90dvh;overflow:auto;border:0;padding:18px;background:#fffaf0;color:#17263a}.part-view::backdrop{background:#101d30ba}.part-view header,.part-view nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.part-view header{justify-content:space-between}.part-view button{font:inherit;padding:.4rem .65rem;border:1px solid;background:transparent;color:inherit;cursor:pointer}.part-view button[aria-pressed=true]{background:#17263a;color:#fff}.part-view figure{overflow:hidden;margin:12px 0}.part-view img{display:block;width:100%;height:min(42vh,330px);object-fit:contain}.part-view .detail{display:inline-block;margin-top:.8rem;text-decoration:underline}
+.concert-photo{position:relative}.poster-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#f4c85a;stroke-width:4;opacity:0}
+@media(prefers-reduced-motion:no-preference){.hm-motion-standard .concert-panel.visible .poster-outline{animation:poster-trace 1.6s ease-out both}@keyframes poster-trace{from{stroke-dashoffset:1;opacity:1}85%{opacity:1}to{stroke-dashoffset:0;opacity:0}}}
+</style></head>
 
 <body>
   <div class="page-score" aria-hidden="true"><div class="page-score-wave"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -1874,7 +1880,7 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
 
         <figure class="concert-art concert-photo">
           <img src="images/concert-2026-autumn.webp" width="1440" height="810" loading="lazy" alt="黄色の照明を受け、ステージいっぱいに並んで演奏する部員たち">
-          <figcaption>秋の定期演奏会　日暮里サニーホール</figcaption>
+          <svg class="poster-outline" aria-hidden="true"><rect width="100%" height="100%" pathLength="1" stroke-dasharray="1"/></svg><figcaption>秋の定期演奏会　日暮里サニーホール</figcaption>
         </figure>
       </div>
     </section>
@@ -2698,6 +2704,26 @@ const dateSortValue = value => {
   document.querySelectorAll("main > section").forEach(section => observer.observe(section));
 })();
 </script>
-</body>
+<dialog class="part-view" id="part-view" aria-labelledby="part-heading"><header><h2 id="part-heading">楽器とパート</h2><form method="dialog"><button>閉じる</button></form></header><figure><img alt="演奏会の舞台全景" src="images/top.jpeg"></figure><nav aria-label="楽器を選ぶ"><button type="button" data-part="harmonica" data-photo="parts/images/harmonica.avif" aria-pressed="false">ハーモニカ</button><button type="button" data-part="flute" data-photo="parts/images/flute.avif" aria-pressed="false">フルート</button><button type="button" data-part="clarinet" data-photo="parts/images/cla.avif" aria-pressed="false">クラリネット</button><button type="button" data-part="keyboard" data-photo="parts/images/keyboard.avif" aria-pressed="false">キーボード</button><button type="button" data-part="guitar" data-photo="parts/images/guitar.avif" aria-pressed="false">ギター</button><button type="button" data-part="bass" data-photo="parts/images/bass.avif" aria-pressed="false">ベース</button><button type="button" data-part="percussion" data-photo="parts/images/par.avif" aria-pressed="false">パーカッション</button></nav><a class="detail" href="parts/index.html">パート一覧を見る</a></dialog>
+<script>
+(() => {
+  const dialog = document.getElementById("part-view");
+  const trigger = document.querySelector(".hero-links .light");
+  if (!dialog.showModal || !trigger || location.search === "?editor-preview") return;
+  const img = dialog.querySelector("img"), detail = dialog.querySelector(".detail");
+  trigger.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); dialog.showModal();
+  });
+  for (const button of dialog.querySelectorAll("[data-photo]")) button.onclick = () => {
+    for (const peer of dialog.querySelectorAll("[data-photo]")) peer.setAttribute("aria-pressed",String(peer === button));
+    img.src = button.dataset.photo; img.alt = button.textContent + "の写真";
+    detail.href = "parts/detail.html?part=" + button.dataset.part;
+    detail.textContent = button.textContent + "の紹介を見る";
+    if (document.body.classList.contains("hm-motion-standard") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      img.animate([{transform:"scale(.92)",opacity:.45},{transform:"scale(1)",opacity:1}],{duration:430,easing:"ease-out"});
+  };
+})();
+</script></body>
 </html>
 
