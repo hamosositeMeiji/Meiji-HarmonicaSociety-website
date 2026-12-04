@@ -1610,7 +1610,11 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
 .concert-photo{position:relative}.poster-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#f4c85a;stroke-width:4;opacity:0}
 @media(prefers-reduced-motion:no-preference){.hm-motion-standard .concert-panel.visible .poster-outline{animation:poster-trace 1.6s ease-out both}@keyframes poster-trace{from{stroke-dashoffset:1;opacity:1}85%{opacity:1}to{stroke-dashoffset:0;opacity:0}}}
 </style><link rel="stylesheet" href="shared/programme-finish.css">
-</head>
+<style>
+.part-view .part-summary h3{margin:.75rem 0 .2rem;font-size:1.6rem}.part-summary p{margin:0;line-height:1.7}
+@media(min-width:760px){.part-view[open]{width:min(920px,90vw);display:grid;grid-template-columns:1.2fr 1fr;gap:12px 24px;padding:24px}.part-view header{grid-column:1/-1}.part-view figure{grid-column:1;grid-row:2/5;margin:0}.part-view nav,.part-view .part-summary,.part-view .detail{grid-column:2}.part-view nav{align-content:start}.part-view img{height:100%;max-height:50vh}}
+.visit-times{width:100%;text-align:left;border-block:1px solid currentColor;padding:.8rem 0}.visit-times summary{cursor:pointer;font-weight:700}.visit-times a{text-decoration:underline}.visit-rows p{margin:.5rem 0}
+</style></head>
 
 <body>
   <div class="page-score" aria-hidden="true"><div class="page-score-wave"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -1669,7 +1673,7 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
           音楽が好きな人も、これから始めたい人も、一緒に演奏を楽しもう。
         </p>
         <div class="hero-links">
-          <a class="button" href="contact/index.html">練習を見学する <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#join">練習を見学する <span aria-hidden="true">↗</span></a>
           <a class="button light" href="parts/index.html">楽器とパートを見る <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -2052,9 +2056,7 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
           <a class="button" href="contact/index.html">
             お問い合わせ・見学申込 ↗
           </a>
-          <a class="button light" href="#schedule">
-            活動日をチェック ↓
-          </a>
+          <details class="visit-times"><summary>練習日時を確認する</summary><div class="visit-rows"></div><a href="schedule/index.html">年間予定を開く ↗</a></details>
         </div>
       </div>
     </section>
@@ -2705,7 +2707,7 @@ const dateSortValue = value => {
   document.querySelectorAll("main > section").forEach(section => observer.observe(section));
 })();
 </script>
-<dialog class="part-view" id="part-view" aria-labelledby="part-heading"><header><h2 id="part-heading">楽器とパート</h2><form method="dialog"><button>閉じる</button></form></header><figure><img alt="演奏会の舞台全景" src="images/top.jpeg"></figure><nav aria-label="楽器を選ぶ"><button type="button" data-part="harmonica" data-photo="parts/images/harmonica.avif" aria-pressed="false">ハーモニカ</button><button type="button" data-part="flute" data-photo="parts/images/flute.avif" aria-pressed="false">フルート</button><button type="button" data-part="clarinet" data-photo="parts/images/cla.avif" aria-pressed="false">クラリネット</button><button type="button" data-part="keyboard" data-photo="parts/images/keyboard.avif" aria-pressed="false">キーボード</button><button type="button" data-part="guitar" data-photo="parts/images/guitar.avif" aria-pressed="false">ギター</button><button type="button" data-part="bass" data-photo="parts/images/bass.avif" aria-pressed="false">ベース</button><button type="button" data-part="percussion" data-photo="parts/images/par.avif" aria-pressed="false">パーカッション</button></nav><a class="detail" href="parts/index.html">パート一覧を見る</a></dialog>
+<dialog class="part-view" id="part-view" aria-labelledby="part-heading"><header><h2 id="part-heading">楽器とパート</h2><form method="dialog"><button>閉じる</button></form></header><figure><img alt="演奏会の舞台全景" src="images/top.jpeg"></figure><nav aria-label="楽器を選ぶ"><button type="button" data-part="harmonica" data-intro="ハモソの主役。主にメロディーを担当します。" data-photo="parts/images/harmonica.avif" aria-pressed="false">ハーモニカ</button><button type="button" data-part="flute" data-intro="高音を担当し、きらきらと美しい音色を響かせます。" data-photo="parts/images/flute.avif" aria-pressed="false">フルート</button><button type="button" data-part="clarinet" data-intro="メロディーから伴奏、時にはソロまで。幅広く活躍するパートです。" data-photo="parts/images/cla.avif" aria-pressed="false">クラリネット</button><button type="button" data-part="keyboard" data-intro="ピアノやシンセサイザー、アコーディオンで音の広がりをつくります。" data-photo="parts/images/keyboard.avif" aria-pressed="false">キーボード</button><button type="button" data-part="guitar" data-intro="メロディーを支え、ときには印象的なフレーズやソロも奏でます。" data-photo="parts/images/guitar.avif" aria-pressed="false">ギター</button><button type="button" data-part="bass" data-intro="低音で全体をしっかり支える、縁の下の力持ちです。" data-photo="parts/images/bass.avif" aria-pressed="false">ベース</button><button type="button" data-part="percussion" data-intro="ドラムを中心に、演奏のリズムと勢いをつくるパートです。" data-photo="parts/images/par.avif" aria-pressed="false">パーカッション</button></nav><div class="part-summary" aria-live="polite"><h3></h3><p></p></div><a class="detail" href="parts/index.html">パート一覧を見る</a></dialog>
 <script>
 (() => {
   const dialog = document.getElementById("part-view");
@@ -2715,15 +2717,35 @@ const dateSortValue = value => {
   trigger.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); dialog.showModal();
+    if (!dialog.querySelector('[aria-pressed="true"]')) dialog.querySelector("[data-photo]").click();
   });
   for (const button of dialog.querySelectorAll("[data-photo]")) button.onclick = () => {
     for (const peer of dialog.querySelectorAll("[data-photo]")) peer.setAttribute("aria-pressed",String(peer === button));
+    dialog.querySelector(".part-summary h3").textContent = button.textContent;
+    dialog.querySelector(".part-summary p").textContent = button.dataset.intro;
     img.src = button.dataset.photo; img.alt = button.textContent + "の写真";
     detail.href = "parts/detail.html?part=" + button.dataset.part;
     detail.textContent = button.textContent + "の紹介を見る";
     if (document.body.classList.contains("hm-motion-standard") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
       img.animate([{transform:"scale(.92)",opacity:.45},{transform:"scale(1)",opacity:1}],{duration:430,easing:"ease-out"});
   };
+})();
+</script><script>
+(() => {
+  const panel = document.querySelector(".visit-times");
+  const schedule = document.querySelector("#schedule .schedule-list");
+  if (!panel || !schedule) return;
+  function update() {
+    if (!panel.open) return;
+    const rows = Array.from(schedule.querySelectorAll(".schedule-row"), row => {
+      const line = document.createElement("p");
+      line.textContent = Array.from(row.querySelectorAll(".day,strong,p"), el => el.textContent.trim()).filter(Boolean).join("　");
+      return line;
+    });
+    panel.querySelector(".visit-rows").replaceChildren(...rows);
+  }
+  panel.addEventListener("toggle",update);
+  new MutationObserver(update).observe(schedule,{subtree:true,childList:true,characterData:true});
 })();
 </script></body>
 </html>
