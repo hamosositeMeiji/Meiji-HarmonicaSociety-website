@@ -7,17 +7,17 @@ a[data-return-link][href] {
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 a[data-return-link][href]::before {
-  content: ""; display: block; flex: none; width: 1.65rem; height: 1.65rem;
+  content: ""; display: block; flex: none; width: 26px; height: 26px;
   border-radius: 50%; background-color: #f3c65a;
   background-image: linear-gradient(#17263a,#17263a),linear-gradient(#17263a,#17263a),linear-gradient(#17263a,#17263a);
   background-size: 2px 7px,2px 13px,2px 9px;
-  background-position: 32% 50%,50% 50%,68% 50%; background-repeat: no-repeat;
+  background-position: 7px center,12px center,17px center; background-repeat: no-repeat;
   transition: transform 200ms ease;
 }
 a[data-return-link][href]:focus-visible { outline: 3px solid #4689b5; outline-offset: 3px; }
 @media (hover:hover) {
   a[data-return-link][href]:hover { color:#fffaf0; box-shadow: 0 3px 0 #ad8740; }
-  a[data-return-link][href]:hover::before { transform: translateX(-3px) rotate(-12deg); }
+  a[data-return-link][href]:hover::before { transform: translateX(-3px); }
   a[data-return-link="up"][href]:hover::before { transform: translateY(-3px); }
 }
 a[data-return-link][href]:active { transform: scale(.96); }
