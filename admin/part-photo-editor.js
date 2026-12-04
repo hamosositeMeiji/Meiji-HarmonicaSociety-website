@@ -1,13 +1,18 @@
 function createPartPhotoEditor({container, statusElement, upload, onChange, setBusy}) {
   const parts = [
-    ["harmonica", "ハーモニカ"], ["flute", "フルート"], ["clarinet", "クラリネット"],
-    ["keyboard", "キーボード"], ["guitar", "ギター"], ["bass", "ベース"],
-    ["percussion", "パーカッション"], ["other", "その他の楽器"]
+    ["harmonica", "ハーモニカ", "../parts/images/harmonica.avif"],
+    ["flute", "フルート", "../parts/images/flute.avif"],
+    ["clarinet", "クラリネット", "../parts/images/cla.avif"],
+    ["keyboard", "キーボード", "../parts/images/keyboard.avif"],
+    ["guitar", "ギター", "../parts/images/guitar.avif"],
+    ["bass", "ベース", "../parts/images/bass.avif"],
+    ["percussion", "パーカッション", "../parts/images/par.avif"],
+    ["other", "その他の楽器", "../parts/images/sonota.jpg"]
   ];
   let supported = false;
   const editors = new Map();
 
-  for (const [part, name] of parts) {
+  for (const [part, name, instrumentImage] of parts) {
     const group = document.createElement("details");
     group.className = "part-photo-group";
     const title = document.createElement("summary");
@@ -35,15 +40,17 @@ function createPartPhotoEditor({container, statusElement, upload, onChange, setB
       remove.textContent = "登録を外す";
       remove.setAttribute("aria-label", name + "の" + label + "の登録を外す");
       const empty = document.createElement("small");
-      empty.textContent = "未登録。公開ページでは既定の画像を表示します。";
+      const defaultImage = slot === "instrument" ? instrumentImage : "";
+      empty.textContent = defaultImage ? "公開中の既定写真" : "メンバー写真は未登録です。";
       const editor = {
         url: "",
         render(url) {
           this.url = typeof url === "string" && /^https:\/\//i.test(url) ? url : "";
-          preview.hidden = !this.url;
+          const source = this.url || defaultImage;
+          preview.hidden = !source;
           remove.hidden = !this.url;
           empty.hidden = Boolean(this.url);
-          if (this.url) preview.src = this.url;
+          if (source) preview.src = source;
           else preview.removeAttribute("src");
         }
       };
