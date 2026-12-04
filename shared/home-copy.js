@@ -22,6 +22,7 @@ function homeCopyRuns(doc) {
 function paintHomeCopy(runs, fields) {
   for (const {key,text,original} of runs) {
     const value = fields[key] || original;
+    if (value.includes("\n") && fields[key]) text.parentElement.style.whiteSpace = "pre-line";
     if (text.data !== value) text.data = value;
   }
 }

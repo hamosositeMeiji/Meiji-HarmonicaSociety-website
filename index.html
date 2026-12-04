@@ -1626,7 +1626,7 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
 .hm-motion-standard .part-view button[aria-pressed=true] .icon-tick path,.hm-motion-standard .visit-times[open] .icon-calendar path{animation:trace-control .55s ease-out both}
 @keyframes trace-control{from{stroke-dasharray:110;stroke-dashoffset:110}to{stroke-dasharray:110;stroke-dashoffset:0}}
 }
-</style></head>
+</style><style>.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:1rem}.faq-list summary::after,.faq-list details[open] summary::after{content:"";box-sizing:border-box;position:static;transform:none;align-self:center;flex:0 0 32px;width:32px;height:32px;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-position:center;background-size:12px 2px,2px 12px;background-repeat:no-repeat}.faq-list details[open] summary::after{background-image:linear-gradient(currentColor,currentColor)}#join h2,#join .join-inner p,.latest-news-title{white-space:pre-line}</style></head>
 
 <body>
   <div class="page-score" aria-hidden="true"><div class="page-score-wave"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -1649,6 +1649,7 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
 
      <nav class="nav-links" id="navLinks" aria-label="メインメニュー">
   <a href="#about">ハモソについて</a>
+  <a href="history/">ハモソの歴史</a>
   <a href="#activities">活動紹介</a>
   <a href="parts/index.html">パート紹介</a>
   <a href="#concert">演奏会</a>
@@ -1731,6 +1732,7 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
             個人で演奏するだけでは味わえない、バンドならではの楽しさがあります。
           </p>
           <a class="pill" href="#activities">活動について知る ↘</a>
+          <a class="pill" href="history/">ハモソの歴史を読む →</a>
 
           <div class="stats">
             <div class="stat">
@@ -1753,7 +1755,7 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
           <div class="about-stamp">
             <small>LET'S PLAY</small>
             <strong>TOGETHER!</strong>
-            <small>HAMO-SO</small>
+            <small>Hamaso</small>
           </div>
         </div>
       </div>
@@ -2404,7 +2406,7 @@ const dateSortValue = value => {
       const section = document.createElement("section");
       section.className = "section wrap managed-video-section";
       section.id = "managed-videos";
-      section.append(addText("div", "eyebrow", "HAMO-SO / PERFORMANCE"));
+      section.append(addText("div", "eyebrow", "Hamaso / PERFORMANCE"));
       // A URL accidentally entered as the heading should not be displayed as a title.
       const rawTitle = typeof media.videoTitle === "string" ? media.videoTitle.trim() : "";
       const headingText = rawTitle && !/^https?:\/\//i.test(rawTitle) ? rawTitle : "演奏動画";

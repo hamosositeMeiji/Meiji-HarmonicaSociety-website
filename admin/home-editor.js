@@ -8,64 +8,44 @@
   const inputs = ["alt","title","text","newsTitle","newsDate","newsUrl"];
   let saved, draft, revision, canUndo, fallback, previewPhoto, file, busy = false;
   let part = "copy", runs = [], selectedKey;
-  const quick = $("quickEdit");
-  let activeRun;
-  function positionQuick() {
-    if (!quick.open || !activeRun) return;
-    const r = activeRun.el.getBoundingClientRect(), f = frame.getBoundingClientRect();
-    const right = f.left + r.right + 8, left = f.left + r.left - quick.offsetWidth - 8;
-    quick.style.left = Math.max(8,Math.min(right + quick.offsetWidth <= innerWidth ? right : left,innerWidth - quick.offsetWidth - 8)) + "px";
-    quick.style.top = Math.max(8,Math.min(f.top + r.top,innerHeight - quick.offsetHeight - 8)) + "px";
-  }
-  function openQuick(run) {
-    if (!run || !saved || busy) return;
-    activeRun = run; run.el.classList.add("editing");
-    $("quickText").value = draft[run.key] || run.original.trim();
-    quick.returnValue = ""; quick.showModal(); positionQuick(); $("quickText").focus();
-  }
-  quick.onclose = () => {
-    if (!activeRun) return;
-    if (quick.returnValue === "apply") {
-      draft[activeRun.key] = $("quickText").value;
-      paintHomeCopy([activeRun],draft); refreshRuns(); controls();
-    }
-    activeRun.el.classList.remove("editing");
-    activeRun = null; $("editHere").focus({preventScroll:true});
-  };
   function editSelected() {
-    if (selectedKey?.includes(":")) {
-      const [part,id] = selectedKey.split(":"); select(part,true); $(id).focus();
-    } else {
-      const run = runs.find(item => item.key === selectedKey);
-      run?.el.scrollIntoView({block:"center"}); openQuick(run);
-    }
+    if (!selectedKey?.includes(":")) return;
+    const [panel,id] = selectedKey.split(":"); select(panel,true); $(id).focus();
   }
-  $("editHere").onclick = editSelected;
-  window.addEventListener("resize",positionQuick);
-  window.addEventListener("scroll",positionQuick,true);
   $("findCopy").oninput = () => refreshRuns();
   function refreshRuns() {
     runs = homeCopyRuns(doc());
     const select = $("copyList");
     const query = $("findCopy").value.trim().toLowerCase();
-    const options = runs.map(run => {
+    const seen = new Set();
+    const options = runs.filter(run => { const block = copyBlock(run); if (seen.has(block)) return false; seen.add(block); return true; }).map(run => {
       const region = run.el.closest("section,header,footer");
       const where = region?.querySelector("h1,h2")?.textContent.trim().slice(0,24) || region?.id || "";
-      const wording = (draft?.[run.key] || run.original).trim();
+      const wording = groupText(run);
       return {run, label:[where,wording].filter(Boolean).join(" ／ ")};
     }).filter(item => item.label.toLowerCase().includes(query));
     const managed = [["join","title","入会案内"],["join","text","入会案内"],["news","newsTitle","お知らせ枠"]]
       .filter(([,id,label]) => query && (label + (draft?.[id] || fallback?.[id] || "")).toLowerCase().includes(query));
     select.replaceChildren(...options.map(item => new Option(item.label.slice(0,100),item.run.key)), ...managed.map(([part,id,label]) => new Option(label + " ／ " + (draft?.[id] || fallback?.[id] || "").slice(0,65),part + ":" + id)));
     selectedKey = options.some(item => item.run.key === selectedKey) ? selectedKey : (options.find(item => item.run.el.closest("h1")) || options[0])?.run.key || (managed[0] && managed[0][0]+":"+managed[0][1]);
-    $("copyText").disabled = $("editHere").disabled = !selectedKey;
+    $("copyText").disabled = !selectedKey;
     if (!selectedKey || selectedKey.includes(":")) { $("copyText").disabled = true; $("copyText").value = ""; }
     select.value = selectedKey;
     showCopy();
   }
+  function copyBlock(run) {
+    const block = run.el.closest("h1,h2,h3,h4,p,summary,figcaption");
+    return block && (block.matches(".hero-title") || block.querySelector("br")) ? block : run.text;
+  }
+  function siblings(run) {
+    return runs.filter(item => copyBlock(item) === copyBlock(run));
+  }
+  function groupText(run) {
+    return siblings(run).map(item => (draft?.[item.key] || item.original.trim()).replaceAll("\u200B","")).join("\n");
+  }
   function showCopy() {
     const run = runs.find(item => item.key === selectedKey);
-    if (run) $("copyText").value = draft?.[run.key] || run.original.trim();
+    if (run && document.activeElement !== $("copyText")) $("copyText").value = groupText(run);
   }
   $("copyList").onchange = () => {
     selectedKey = $("copyList").value; if (selectedKey.includes(":")) {editSelected();return;} $("copyText").disabled=false; showCopy();
@@ -74,8 +54,12 @@
   $("copyText").oninput = () => {
     const run = runs.find(item => item.key === selectedKey);
     if (!run || !draft) return;
-    draft[selectedKey] = $("copyText").value || "";
-    paintHomeCopy([run],draft); controls();
+    const group = siblings(run), lines = $("copyText").value.split("\n");
+    group.forEach((item,index) => {
+      const value = index === group.length - 1 ? lines.slice(index).join("\n") : lines[index];
+      draft[item.key] = value || (group.length > 1 ? "\u200B" : "");
+    });
+    paintHomeCopy(group,draft); controls();
   };
   function copyChanges() {
     return Object.fromEntries(Object.entries(draft).filter(([key,value]) => key.startsWith("copy_") && value !== (saved[key] || "")));
@@ -145,9 +129,7 @@
     doc().addEventListener("click", event => {
       event.preventDefault();
       const hit = Object.keys(selectors).find(key => node(key).contains(event.target));
-      const run = runs.find(item => item.el === event.target) || runs.find(item => event.target.contains(item.el));
-      if (run) {$("findCopy").value=""; refreshRuns(); selectedKey = run.key; $("copyList").value = selectedKey; select("copy",false); showCopy(); openQuick(run);}
-      else if (hit) select(hit,false);
+      if (hit) select(hit,false);
     },true);
     sync(); select(part,false);
   };
@@ -158,7 +140,7 @@
     if (fallback && selectors[part]) node(part).scrollIntoView({block:"center"});
   };
   inputs.forEach(id => $(id).oninput = () => {
-    draft[id] = $(id).value.trim();
+    draft[id] = $(id).value;
     render(); controls(); message("プレビュー中。変更を公開するとサイトに反映されます。");
   });
   function clearPhoto() {
