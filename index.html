@@ -997,7 +997,6 @@ a:hover .arrow {
 
     .footer-links a:hover { color: var(--green); }
 
-    .footer-admin-trigger { cursor: pointer; }
 .footer-brand:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 4px; border-radius: 4px; }
 
 .footer-bottom {
@@ -2077,8 +2076,8 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
   <footer class="footer">
     <div class="wrap">
       <div class="footer-top">
-        <div class="footer-brand" role="button" tabindex="0" aria-label="ハモソ公式サイト。管理者入口はロゴを7回タップ、またはEnterキーで開く">
-          <img class="footer-admin-trigger" src="images/logo.jpg" alt="管理者入口" title="サイト管理者入口" loading="lazy" decoding="async">
+        <div class="footer-brand">
+          <img src="images/logo.jpg" alt="" loading="lazy" decoding="async">
           <span>
             <strong>明治大学ハーモニカソサエティー</strong>
             <span>MEIJI UNIVERSITY HARMONICA SOCIETY</span>
@@ -2647,47 +2646,7 @@ const dateSortValue = value => {
 })();
 </script>
 
-<script id="hamoso-admin-entry-trigger">
-(function () {
-  // Document-level capture handles clicks on the logo image, its text, or the surrounding footer brand.
-  const adminPath = new URL("admin/login.html", document.baseURI).href;
-  let tapCount = 0;
-  let resetTimer = 0;
 
-  function resetTapCount() {
-    tapCount = 0;
-    resetTimer = 0;
-  }
-
-  document.addEventListener("click", function (event) {
-    const target = event.target instanceof Element ? event.target : null;
-    const trigger = target && target.closest(".footer-brand");
-    if (!trigger) return;
-
-    // Explicitly suppress any link/default navigation from this footer area.
-    event.preventDefault();
-    tapCount += 1;
-    if (resetTimer) window.clearTimeout(resetTimer);
-
-    if (tapCount >= 7) {
-      resetTapCount();
-      window.location.assign(adminPath);
-      return;
-    }
-
-    resetTimer = window.setTimeout(resetTapCount, 5000);
-  }, true);
-
-  // The logo still opens after seven taps; keyboard users can activate it directly.
-  window.addEventListener("keydown", function (event) {
-    const target = event.target instanceof Element ? event.target : null;
-    if (!target || !target.closest(".footer-brand") || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    window.location.assign(adminPath);
-  }, true);
-})();
-</script>
 <script>
 (() => {
   const wave = document.querySelector(".page-score-wave");
