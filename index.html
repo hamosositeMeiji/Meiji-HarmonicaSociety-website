@@ -1614,6 +1614,18 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
 .part-view .part-summary h3{margin:.75rem 0 .2rem;font-size:1.6rem}.part-summary p{margin:0;line-height:1.7}
 @media(min-width:760px){.part-view[open]{width:min(920px,90vw);display:grid;grid-template-columns:1.2fr 1fr;gap:12px 24px;padding:24px}.part-view header{grid-column:1/-1}.part-view figure{grid-column:1;grid-row:2/5;margin:0}.part-view nav,.part-view .part-summary,.part-view .detail{grid-column:2}.part-view nav{align-content:start}.part-view img{height:100%;max-height:50vh}}
 .visit-times{width:100%;text-align:left;border-block:1px solid currentColor;padding:.8rem 0}.visit-times summary{cursor:pointer;font-weight:700}.visit-times a{text-decoration:underline}.visit-rows p{margin:.5rem 0}
+</style><style>
+.action-icon{display:inline-block;width:1.25em;height:1.25em;flex:none;vertical-align:-.22em;margin-inline-end:.4em;transform-origin:center}
+.part-view nav button{display:inline-flex;align-items:center}
+.part-view button[aria-pressed=true] .icon-tick{color:#f4c85a}
+@media(prefers-reduced-motion:no-preference){
+.hm-motion-standard .hero-links a:is(:hover,:focus-visible) .icon-visit{transform:perspective(40px) rotateY(-24deg);transform-origin:left}
+.hm-motion-standard .hero-links a:is(:hover,:focus-visible) .icon-notes{transform:translateY(-3px) rotate(-9deg)}
+.hm-motion-standard .hero-links .action-icon,.hm-motion-standard .hero-links .button{transition:transform .22s ease}
+.hm-motion-standard .hero-links .button:active{transform:scale(.96)}
+.hm-motion-standard .part-view button[aria-pressed=true] .icon-tick path,.hm-motion-standard .visit-times[open] .icon-calendar path{animation:trace-control .55s ease-out both}
+@keyframes trace-control{from{stroke-dasharray:110;stroke-dashoffset:110}to{stroke-dasharray:110;stroke-dashoffset:0}}
+}
 </style></head>
 
 <body>
@@ -1673,8 +1685,8 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
           音楽が好きな人も、これから始めたい人も、一緒に演奏を楽しもう。
         </p>
         <div class="hero-links">
-          <a class="button" href="#join">練習を見学する <span aria-hidden="true">↗</span></a>
-          <a class="button light" href="parts/index.html">楽器とパートを見る <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#join"><svg class="action-icon icon-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21h16 M6 20V4l10-2v18 M12 12h.1"/></svg>練習を見学する <span aria-hidden="true">↗</span></a>
+          <a class="button light" href="parts/index.html"><svg class="action-icon icon-notes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 17V6l11-3v11 M9 17c0 3-6 4-6 1s6-4 6-1 M20 14c0 3-6 4-6 1s6-4 6-1"/></svg>楽器とパートを見る <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -2056,7 +2068,7 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
           <a class="button" href="contact/index.html">
             お問い合わせ・見学申込 ↗
           </a>
-          <details class="visit-times"><summary>練習日時を確認する</summary><div class="visit-rows"></div><a href="schedule/index.html">年間予定を開く ↗</a></details>
+          <details class="visit-times"><summary><svg class="action-icon icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18 M8 15l3 3 5-5"/></svg>練習日時を確認する</summary><div class="visit-rows"></div><a href="schedule/index.html">年間予定を開く ↗</a></details>
         </div>
       </div>
     </section>
@@ -2707,7 +2719,7 @@ const dateSortValue = value => {
   document.querySelectorAll("main > section").forEach(section => observer.observe(section));
 })();
 </script>
-<dialog class="part-view" id="part-view" aria-labelledby="part-heading"><header><h2 id="part-heading">楽器とパート</h2><form method="dialog"><button>閉じる</button></form></header><figure><img alt="演奏会の舞台全景" src="images/top.jpeg"></figure><nav aria-label="楽器を選ぶ"><button type="button" data-part="harmonica" data-intro="ハモソの主役。主にメロディーを担当します。" data-photo="parts/images/harmonica.avif" aria-pressed="false">ハーモニカ</button><button type="button" data-part="flute" data-intro="高音を担当し、きらきらと美しい音色を響かせます。" data-photo="parts/images/flute.avif" aria-pressed="false">フルート</button><button type="button" data-part="clarinet" data-intro="メロディーから伴奏、時にはソロまで。幅広く活躍するパートです。" data-photo="parts/images/cla.avif" aria-pressed="false">クラリネット</button><button type="button" data-part="keyboard" data-intro="ピアノやシンセサイザー、アコーディオンで音の広がりをつくります。" data-photo="parts/images/keyboard.avif" aria-pressed="false">キーボード</button><button type="button" data-part="guitar" data-intro="メロディーを支え、ときには印象的なフレーズやソロも奏でます。" data-photo="parts/images/guitar.avif" aria-pressed="false">ギター</button><button type="button" data-part="bass" data-intro="低音で全体をしっかり支える、縁の下の力持ちです。" data-photo="parts/images/bass.avif" aria-pressed="false">ベース</button><button type="button" data-part="percussion" data-intro="ドラムを中心に、演奏のリズムと勢いをつくるパートです。" data-photo="parts/images/par.avif" aria-pressed="false">パーカッション</button></nav><div class="part-summary" aria-live="polite"><h3></h3><p></p></div><a class="detail" href="parts/index.html">パート一覧を見る</a></dialog>
+<dialog class="part-view" id="part-view" aria-labelledby="part-heading"><header><h2 id="part-heading">楽器とパート</h2><form method="dialog"><button><svg class="action-icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12 M18 6L6 18"/></svg>閉じる</button></form></header><figure><img alt="演奏会の舞台全景" src="images/top.jpeg"></figure><nav aria-label="楽器を選ぶ"><button type="button" data-part="harmonica" data-intro="ハモソの主役。主にメロディーを担当します。" data-photo="parts/images/harmonica.avif" aria-pressed="false"><svg class="action-icon icon-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h3l2-5 3 11 3-13 2 7h5"/></svg>ハーモニカ</button><button type="button" data-part="flute" data-intro="高音を担当し、きらきらと美しい音色を響かせます。" data-photo="parts/images/flute.avif" aria-pressed="false"><svg class="action-icon icon-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h3l2-5 3 11 3-13 2 7h5"/></svg>フルート</button><button type="button" data-part="clarinet" data-intro="メロディーから伴奏、時にはソロまで。幅広く活躍するパートです。" data-photo="parts/images/cla.avif" aria-pressed="false"><svg class="action-icon icon-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h3l2-5 3 11 3-13 2 7h5"/></svg>クラリネット</button><button type="button" data-part="keyboard" data-intro="ピアノやシンセサイザー、アコーディオンで音の広がりをつくります。" data-photo="parts/images/keyboard.avif" aria-pressed="false"><svg class="action-icon icon-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h3l2-5 3 11 3-13 2 7h5"/></svg>キーボード</button><button type="button" data-part="guitar" data-intro="メロディーを支え、ときには印象的なフレーズやソロも奏でます。" data-photo="parts/images/guitar.avif" aria-pressed="false"><svg class="action-icon icon-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h3l2-5 3 11 3-13 2 7h5"/></svg>ギター</button><button type="button" data-part="bass" data-intro="低音で全体をしっかり支える、縁の下の力持ちです。" data-photo="parts/images/bass.avif" aria-pressed="false"><svg class="action-icon icon-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h3l2-5 3 11 3-13 2 7h5"/></svg>ベース</button><button type="button" data-part="percussion" data-intro="ドラムを中心に、演奏のリズムと勢いをつくるパートです。" data-photo="parts/images/par.avif" aria-pressed="false"><svg class="action-icon icon-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h3l2-5 3 11 3-13 2 7h5"/></svg>パーカッション</button></nav><div class="part-summary" aria-live="polite"><h3></h3><p></p></div><a class="detail" href="parts/index.html">パート一覧を見る</a></dialog>
 <script>
 (() => {
   const dialog = document.getElementById("part-view");
