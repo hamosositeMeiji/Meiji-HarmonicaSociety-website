@@ -1,4 +1,4 @@
-/* The three reeds compress in the direction of travel. */
+/* Return arrows share the same stroke and footprint. */
 a[data-return-link][href] {
   display: inline-flex; align-items: center; justify-content: center; gap: .6em;
   box-sizing: border-box; min-height: 44px; padding: .35em .85em .35em .45em;
@@ -9,11 +9,16 @@ a[data-return-link][href] {
 a[data-return-link][href]::before {
   content: ""; display: block; flex: none; width: 26px; height: 26px;
   border-radius: 50%; background-color: #f3c65a;
-  background-image: linear-gradient(#17263a,#17263a),linear-gradient(#17263a,#17263a),linear-gradient(#17263a,#17263a);
-  background-size: 2px 7px,2px 13px,2px 9px;
-  background-position: 7px center,12px center,17px center; background-repeat: no-repeat;
+  background-image:
+    linear-gradient(135deg, transparent 39%, #17263a 40% 60%, transparent 61%),
+    linear-gradient(45deg, transparent 39%, #17263a 40% 60%, transparent 61%),
+    linear-gradient(#17263a, #17263a);
+  background-size: 6px 6px, 6px 6px, 12px 2px;
+  background-position: 7px 7px, 7px 13px, center;
+  background-repeat: no-repeat;
   transition: transform 200ms ease;
 }
+a[data-return-link="up"][href]::before { rotate: 90deg; }
 a[data-return-link][href]:focus-visible { outline: 3px solid #4689b5; outline-offset: 3px; }
 @media (hover:hover) {
   a[data-return-link][href]:hover { color:#fffaf0; box-shadow: 0 3px 0 #ad8740; }
