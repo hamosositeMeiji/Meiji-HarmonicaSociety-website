@@ -1626,7 +1626,18 @@ body.hm-text-large .hero-freedom { margin: -.4em 0 0 .35em; }
 .hm-motion-standard .part-view button[aria-pressed=true] .icon-tick path,.hm-motion-standard .visit-times[open] .icon-calendar path{animation:trace-control .55s ease-out both}
 @keyframes trace-control{from{stroke-dasharray:110;stroke-dashoffset:110}to{stroke-dasharray:110;stroke-dashoffset:0}}
 }
-</style><style>.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:1rem}.faq-list summary::after,.faq-list details[open] summary::after{content:"";box-sizing:border-box;position:static;transform:none;align-self:center;flex:0 0 32px;width:32px;height:32px;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-position:center;background-size:12px 2px,2px 12px;background-repeat:no-repeat}.faq-list details[open] summary::after{background-image:linear-gradient(currentColor,currentColor)}#join h2,#join .join-inner p,.latest-news-title{white-space:pre-line}</style></head>
+</style><style>.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:1rem}.faq-list summary::after,.faq-list details[open] summary::after{content:"";box-sizing:border-box;position:static;transform:none;align-self:center;flex:0 0 32px;width:32px;height:32px;background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-position:center;background-size:12px 2px,2px 12px;background-repeat:no-repeat}.faq-list details[open] summary::after{background-image:linear-gradient(currentColor,currentColor)}#join h2,#join .join-inner p,.latest-news-title{white-space:pre-line}</style><style>
+  .admin-entry-curtain {
+    position: fixed; inset: 0; z-index: 2147483647; display: flex;
+    pointer-events: none; overflow: hidden;
+  }
+  .admin-entry-curtain > i {
+    flex: 1; margin-inline-end: -1px; transform-origin: bottom;
+    background: linear-gradient(to bottom, #edc45b 0 5px, #22374c 5px, #17263a 42%);
+    animation: admin-entry-rise var(--duration) cubic-bezier(.55,.04,.25,1) var(--delay) both;
+  }
+  @keyframes admin-entry-rise { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+</style></head>
 
 <body>
   <div class="page-score" aria-hidden="true"><div class="page-score-wave"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2644,6 +2655,28 @@ const dateSortValue = value => {
   let tapCount = 0;
   let resetTimer = 0;
 
+  let curtain;
+  function openAdmin() {
+    if (curtain) return;
+    if (document.body.matches(".hm-motion-reduced, .hm-lightweight") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.location.assign(adminPath);
+      return;
+    }
+    curtain = document.createElement("div");
+    curtain.className = "admin-entry-curtain";
+    curtain.setAttribute("aria-hidden", "true");
+    for (const [delay, duration] of [[75,330],[35,390],[0,345],[50,350],[95,360],[130,355]]) {
+      const panel = document.createElement("i");
+      panel.style.setProperty("--delay", delay + "ms");
+      panel.style.setProperty("--duration", duration + "ms");
+      curtain.append(panel);
+    }
+    document.body.append(curtain);
+    window.setTimeout(() => window.location.assign(adminPath), 500);
+  }
+  window.addEventListener("pageshow", () => { curtain?.remove(); curtain = null; });
+
   function resetTapCount() {
     tapCount = 0;
     resetTimer = 0;
@@ -2661,7 +2694,7 @@ const dateSortValue = value => {
 
     if (tapCount >= 7) {
       resetTapCount();
-      window.location.assign(adminPath);
+      openAdmin();
       return;
     }
 
@@ -2674,7 +2707,7 @@ const dateSortValue = value => {
     if (!target || !target.closest(".footer-brand") || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
-    window.location.assign(adminPath);
+    openAdmin();
   }, true);
 })();
 </script>
