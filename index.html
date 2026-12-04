@@ -2356,19 +2356,7 @@ const dateSortValue = value => {
     if (home.newsUrl && /^https:\/\//i.test(home.newsUrl)) strip.href = home.newsUrl;
     if (home.newsTitle || home.newsDate) strip.removeAttribute("aria-label");
     const activities = data.activities || {};
-    if (activities.title) {
-      const title = document.querySelector("#activities .section-head h2");
-      if (title) title.textContent = activities.title;
-    }
-    if (activities.text) {
-      // Keep the managed activity description beside its managed title,
-      // and also show it in the ABOUT introduction for consistency.
-      const activityDescription = document.querySelector("#activities .section-head > p");
-      if (activityDescription) activityDescription.textContent = activities.text;
-      const paragraphs = document.querySelectorAll("#about .about-copy > p");
-      if (paragraphs[0]) paragraphs[0].textContent = activities.text;
-      if (paragraphs[1]) paragraphs[1].hidden = true;
-    }
+    // The homepage and activities page each have their own editable copy.
     const activityPhotos = Array.isArray(activities.photos)
       ? activities.photos.filter(url => typeof url === "string" && isHttpsUrl(url)).slice(0, 12) : [];
     if (activityPhotos.length) {
