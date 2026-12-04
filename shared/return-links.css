@@ -1,0 +1,31 @@
+/* The three reeds compress in the direction of travel. */
+a[data-return-link][href] {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  box-sizing: border-box; min-height: 44px; padding: .35em .85em .35em .45em;
+  border: 1px solid #ad8740; border-radius: 2rem; background: #17263a;
+  color: #fffaf0; text-decoration: none; line-height: 1.3;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+a[data-return-link][href]::before {
+  content: ""; display: block; flex: none; width: 1.65rem; height: 1.65rem;
+  border-radius: 50%; background-color: #f3c65a;
+  background-image: linear-gradient(#17263a,#17263a),linear-gradient(#17263a,#17263a),linear-gradient(#17263a,#17263a);
+  background-size: 2px 7px,2px 13px,2px 9px;
+  background-position: 32% 50%,50% 50%,68% 50%; background-repeat: no-repeat;
+  transition: transform 200ms ease;
+}
+a[data-return-link][href]:focus-visible { outline: 3px solid #4689b5; outline-offset: 3px; }
+@media (hover:hover) {
+  a[data-return-link][href]:hover { color:#fffaf0; box-shadow: 0 3px 0 #ad8740; }
+  a[data-return-link][href]:hover::before { transform: translateX(-3px) rotate(-12deg); }
+  a[data-return-link="up"][href]:hover::before { transform: translateY(-3px); }
+}
+a[data-return-link][href]:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  a[data-return-link][href],a[data-return-link][href]::before { transition:none; transform:none; }
+}
+body:is(.hm-motion-reduced,.hm-lightweight) a[data-return-link][href],
+body:is(.hm-motion-reduced,.hm-lightweight) a[data-return-link][href]::before { transition:none; transform:none; }
+
+.footer-bottom a[data-return-link="up"] { align-self: flex-start; margin-inline-end: auto; }
+.footer-bottom { flex-wrap:wrap; }

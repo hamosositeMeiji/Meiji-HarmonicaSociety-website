@@ -1,5 +1,18 @@
 // Reveal the destination without delaying native links or fragment scrolling.
 (() => {
+  const returnKey = "hm-return-destination";
+  let returning = false;
+  try {
+    returning = sessionStorage.getItem(returnKey) === location.href;
+    sessionStorage.removeItem(returnKey);
+  } catch {}
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[data-return-link="back"]');
+    if (link && !link.target) {
+      try { sessionStorage.setItem(returnKey, link.href); } catch {}
+    }
+  });
   if (!document.referrer || window !== window.top || !Element.prototype.animate) return;
   const root = new URL("../", document.currentScript.src);
   const from = new URL(document.referrer);
@@ -25,7 +38,7 @@
     const stroke = document.createElement("div");
     stroke.style.cssText = "position:absolute;inset:0;background:" + color + ";clip-path:" + shape;
     veil.append(stroke);
-    stroke.animate([{transform:"translateX(0)"},{transform:"translateX(-103%)"}],
+    stroke.animate([{transform:"translateX(0)"},{transform:returning ? "translateX(103%)" : "translateX(-103%)"}],
       {duration, easing:"cubic-bezier(.42,0,.22,1)", fill:"forwards"});
   }
   const clear = () => veil.remove();
