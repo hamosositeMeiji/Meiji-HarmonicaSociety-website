@@ -2347,6 +2347,21 @@ const dateSortValue = value => {
     const data = result && result.content;
     if (!data || typeof data !== "object") return;
 
+    for (const button of document.querySelectorAll("#part-view [data-part]")) {
+      const id = button.dataset.part;
+      const fields = data.partProfiles?.[id];
+      if (!fields) continue;
+      if (fields.intro) button.dataset.intro = fields.intro;
+      if (fields.name) {
+        for (const node of button.childNodes) if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) node.textContent = fields.name;
+        const card = document.querySelector('.music-item[href="parts/detail.html?part=' + id + '"]');
+        if (card) {
+          card.querySelector("strong").textContent = fields.name;
+          card.setAttribute("aria-label", fields.name + "の紹介を見る");
+        }
+      }
+      if (button.getAttribute("aria-pressed") === "true") button.click();
+    }
     const home = data.homepage || {};
     if (!(window.parent !== window && location.search === "?editor-preview")) {
       const apply = () => paintHomeCopy(homeCopyRuns(document),home);
