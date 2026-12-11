@@ -16,6 +16,8 @@ const MAX_ANNOUNCEMENTS_JSON_BYTES = 10 * 1024 * 1024;
 const PART_PHOTO_KEYS = ["harmonica", "flute", "clarinet", "keyboard", "guitar", "bass", "percussion", "other"];
 const PART_PHOTO_SLOTS = ["member", "instrument"];
 
+const PROFILE_LIMITS = {name:80, intro:300, detail:1800, group:900, instrumentAlt:180, memberAlt:180};
+
 function validPartPhotoUrl(value) {
   if (typeof value !== "string" || value.length > 500 || !/^https:\/\//i.test(value)) return false;
   try {
@@ -458,7 +460,7 @@ async function handle(request, env) {
     if (request.method === "GET") {
       const content = await env.LOGIN_LIMITS.get(siteContentKey, "json");
       const revision = (await env.LOGIN_LIMITS.get(SITE_CONTENT_REVISION_KEY)) || "0";
-      return json({ content: content && typeof content === "object" ? content : {}, revision, partPhotoEditing: true }, 200, headers);
+      return json({ content: content && typeof content === "object" ? content : {}, revision, partPhotoEditing: true, partProfileEditing: true }, 200, headers);
     }
     let body;
     try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400, headers); }
@@ -480,6 +482,16 @@ async function handle(request, env) {
       if (previous?.partPhotos) content.partPhotos = previous.partPhotos;
     }
     const existing = await env.LOGIN_LIMITS.get(siteContentKey, "json");
+    if (!Object.hasOwn(content, "partProfiles")) {
+      if (existing?.partProfiles) content.partProfiles = existing.partProfiles;
+    } else {
+      const record = value => value && typeof value === "object" && !Array.isArray(value);
+      if (!record(content.partProfiles) || !Object.entries(content.partProfiles).every(([id, fields]) =>
+        PART_PHOTO_KEYS.includes(id) && record(fields) && Object.entries(fields).every(([key, value]) =>
+          Object.hasOwn(PROFILE_LIMITS, key) && typeof value === "string" && value.trim() && value.length <= PROFILE_LIMITS[key]))) {
+        return json({ error: "invalid_part_profiles" }, 400, headers);
+      }
+    }
     delete content.homeUndo;
     delete content.homepage;
     if (existing?.homepage) content.homepage = existing.homepage;
@@ -562,6 +574,15 @@ async function handle(request, env) {
       newsUrl: safePublicUrl(home.newsUrl)
     } };
     for (const [key,value] of Object.entries(home)) if (/^copy_[a-z0-9]{1,7}_[0-9]{1,4}$/.test(key) && typeof value === "string") publicContent.homepage[key] = value.slice(0,5000);
+    publicContent.partProfiles = {};
+    for (const id of PART_PHOTO_KEYS) {
+      const fields = {};
+      for (const [key, limit] of Object.entries(PROFILE_LIMITS)) {
+        const value = stringField(source.partProfiles?.[id], key, limit);
+        if (value) fields[key] = value;
+      }
+      if (Object.keys(fields).length) publicContent.partProfiles[id] = fields;
+    }
     const partPhotos = {};
     for (const part of PART_PHOTO_KEYS) {
       const slots = source.partPhotos?.[part];

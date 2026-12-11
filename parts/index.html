@@ -177,6 +177,15 @@ body:after{inset:-24% -45%;opacity:.58;background:linear-gradient(112deg,transpa
 <script src="../js/managed-social-links.js" defer></script>
 <script src="../shared/motion-preferences.js"></script>
 <script src="../shared/page-transition.js"></script>
+<script src="../shared/part-profiles.js"></script>
+<script>
+loadPublicPartContent().then(data => {
+  for (const card of document.querySelectorAll("a.card[href*='?part=']")) {
+    const id = new URL(card.href).searchParams.get("part");
+    if (data.partProfiles?.[id]?.name) card.querySelector("h2").textContent = data.partProfiles[id].name;
+  }
+}).catch(() => {});
+</script>
 </body>
 </html>
 
